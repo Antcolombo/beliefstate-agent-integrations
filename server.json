@@ -1,13 +1,13 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "ai.beliefstate/investor-research",
-  "description": "26 account tools; 23 wallet tools (20 paid). Free company snapshots and cited research.",
+  "description": "Stock research by ticker or company name. Check earnings, filings, risks and cited investor views.",
   "title": "BeliefState",
   "repository": {
     "url": "https://github.com/Antcolombo/beliefstate-agent-integrations",
     "source": "github"
   },
-  "version": "1.1.1",
+  "version": "1.2.0",
   "websiteUrl": "https://docs.beliefstate.ai/guides/mcp-server",
   "icons": [
     {

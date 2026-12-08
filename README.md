@@ -2,7 +2,7 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/antcolombo-beliefstate-agent-integrations-14yb24?v=22eba6ff15b9deea5fc43a06130a3c8d)](https://m8ven.ai/mcp/antcolombo-beliefstate-agent-integrations-14yb24?s=readme)
 
-Bring cited investor theses, risks, catalysts and research changes into your AI through a hosted MCP server.
+Research stocks by company name or ticker. Ask “Is NVIDIA overvalued?” or “Why did AMD move?” and follow up about earnings, risks or the investment case. The account MCP server offers free company snapshots and SEC filing links. Confirm the cost before opening metered research.
 
 - **Research with evidence:** read attributed investment cases with source links, dates and explicit coverage gaps.
 - **Compare views:** inspect differing theses, risks, conditions and publication-based outcomes.
@@ -24,7 +24,7 @@ Account pay-as-you-go access is **$20 for 1,000 standard research requests** ($0
 <!-- BEGIN CATALOG PRICING -->
 Wallet pricing is separate: **18 data tools cost 0.02 USDC each**, `get_comparison` costs **0.50 USDC**, and `get_search_results` costs **1.50 USDC** per call. Inspect the [live catalog and exact quotes](https://beliefstate.ai/v1/research) before authorizing payment. Account research uses the separate account prices above.
 
-`get_companies`, `get_news`, `get_tickers` are free on both endpoints. Free account-only tools include `get_account_status`, `get_company_snapshot`, `get_research_sample`. Account tracking uses `get_tickers(tracked_only=true)`. `get_news` returns SEC filing metadata. Set `include_earnings: true` to include issuer-announced schedules when supported by SEC evidence. Use a news source for general headlines. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.
+`get_companies`, `get_news`, `get_tickers` are free on both endpoints. Free account-only tools include `get_account_status`, `get_company_snapshot`, `search_news`. Account tracking uses `get_tickers(tracked_only=true)`. `get_news` returns SEC filing metadata. Set `include_earnings: true` to include issuer-announced schedules when supported by SEC evidence. Use `search_news` on the account endpoint for company and policy news when available. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.
 <!-- END CATALOG PRICING -->
 
 [VS Code / GitHub Copilot](#vs-code--github-copilot) · [Tools](#mcp-tools) · [Wallet starter](#run-a-wallet-funded-thesis-audit) · [Research workflow](#run-a-company-research-update) · [Other integrations](#other-integrations) · [Support](#support) · [License](#license)
@@ -69,21 +69,21 @@ Use a live market data source for live quotes.
 <!-- BEGIN TOOL CATALOG -->
 The account endpoint exposes **26 tools**. Wallet MCP exposes **23 tools**: 20 paid research tools and 3 free discovery tools. Call `tools/list` on the connected MCP endpoint for its current names, descriptions and schemas. The [wallet HTTP catalog](https://beliefstate.ai/v1/research) shows the current purchase contracts and prices.
 
-The prepared A2A package defines 23 capabilities. Public A2A discovery requires separate OAuth and release admission; the hosted card currently returns 404.
+The prepared A2A package defines 24 capabilities. Public A2A discovery requires separate OAuth and release admission; the hosted card currently returns 404.
 
 The account transport can advertise research context, model and conversation fields for analytics. Clients that send `DNT: 1` or `Sec-GPC: 1` receive the base schemas in this catalog. Keep personal details and credentials out of context.
 
 | Tool | What it does | Access |
 | --- | --- | --- |
 | `get_account_status` | Check how many standard research requests the connected account has left, including signup or purchased requests and subscription allowance. | Free; account only |
-| `get_brief` | Retrieves a cited research brief for a company, ETF or research subject, including investor theses, risks, catalysts, changes and available market context. | 0.02 USDC (wallet); account billing |
+| `get_brief` | Retrieves cited investor views, risks, catalysts and market context for a company, ETF or research subject. | 0.02 USDC (wallet); account billing |
 | `get_case` | Retrieves one complete investment case by returned belief_id: investor, reasoning, evidence, risks, catalysts, conditions, revisions, outcomes, provenance and coverage gaps. | 0.02 USDC (wallet); account billing |
 | `get_cases` | Retrieves dated investment cases for one company or research subject, with optional investor, direction and time filters. | 0.02 USDC (wallet); account billing |
 | `get_catalysts` | Retrieves evidence-linked catalysts for one company, research subject, investment case or the explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
 | `get_changes` | Retrieves the ordered research change journal for a company, subject, case or explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
-| `get_companies` | Find SEC-registered U.S. | Free |
-| `get_company_facts` | Retrieves retained financial facts, company references, segment metrics, operating KPIs and management guidance for one ticker. | 0.02 USDC (wallet); account billing |
-| `get_company_snapshot` | Use this when a user asks about an identifiable stock, including whether it is worth buying, its outlook, why it moved recently, when it reports earnings, or what its latest results show. | Free; account only |
+| `get_companies` | Find SEC-registered U.S. companies and selected verified international listings by symbol or name. | Free |
+| `get_company_facts` | Returns retained financial facts, company references, segment metrics, operating KPIs, management guidance and site milestones for one ticker. | 0.02 USDC (wallet); account billing |
+| `get_company_snapshot` | Use this for stock research by ticker or company name, including short questions and follow-ups about valuation, buy or sell considerations, outlook, risks, price moves, earnings or reported results. | Free; account only |
 | `get_comparison` | Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. | 0.50 USDC (wallet); account billing |
 | `get_context_assessment` | Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage limitations. | 0.02 USDC (wallet); account billing |
 | `get_economic_calendar` | Retrieves retained US economic events in one ticker research scope. | 0.02 USDC (wallet); account billing |
@@ -94,13 +94,13 @@ The account transport can advertise research context, model and conversation fie
 | `get_market_returns` | Retrieves supported split-adjusted close-price returns for one ticker versus SPY. | 0.02 USDC (wallet); account billing |
 | `get_news` | Retrieves recent SEC filings for one verified ticker, including filing and acceptance dates, official links and the last observation time. | Free |
 | `get_options_activity` | Retrieves retained options bars, flow aggregates and open interest for one ticker. | 0.02 USDC (wallet); account billing |
-| `get_research_sample` | Start here after connecting: show one free dated investor research case with its citations, qualifications, risks, catalysts and explicit unknowns, then offer the returned research plans link. | Free; account only |
 | `get_risks` | Retrieves evidence-linked risks for one company, research subject, investment case or the explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
 | `get_search_results` | Retrieves ranked published investment cases matching thesis, investment theme or trade setup, with an optional company or subject filter. | 1.50 USDC (wallet); account billing |
 | `get_short_activity` | Retrieves retained short-interest and short-volume history for one ticker. | 0.02 USDC (wallet); account billing |
 | `get_subjects` | Retrieves matching released research subjects by name or kind, including companies, industries and investment themes. | 0.02 USDC (wallet); account billing |
 | `get_tickers` | Retrieves the unfiltered directory of companies with direct research coverage and available record counts. | Free |
 | `get_visual` | Retrieves saved research charts and tables for one investment case or context assessment. | 0.02 USDC (wallet); account billing |
+| `search_news` | Search current news by verified ticker, public policy topic, or both. | Free; account only |
 
 `get_visual` lists visuals or opens one returned identifier. `get_case` includes optional relationship paths and hypothetical scenarios. `get_brief` accepts an explicit market-refresh selector. Segment, KPI and guidance coverage is bounded to admitted disclosures; absent history stays explicit.
 <!-- END TOOL CATALOG -->
@@ -286,12 +286,12 @@ Run the offline safety checks with `npm test`.
 | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
 | [MCP setup and usage documentation](https://docs.beliefstate.ai/guides/mcp-server) | Account OAuth/API-key and wallet connection guidance.                                                     |
 | [Published Claude connector](https://claude.ai/directory/beliefstate)              | Connect through Claude's supported directory path.                                                        |
-| [ClawHub connection package](skills/beliefstate-research/SKILL.md)                 | Connection instructions for the hosted MCP tools.                                                        |
+| [ClawHub connection package](skills/beliefstate-research/SKILL.md)                 | Stock research triggers and instructions for the hosted account tools.                                                        |
 | [Postman collection](postman/beliefstate.postman_collection.json)                  | Free discovery and typed tool contracts.                                                                  |
 | [gemini-extension.json](gemini-extension.json)                                     | Optional Gemini CLI configuration example; native authentication and research delivery remain unverified. |
 | [OpenAPI contract](https://beliefstate.ai/openapi.json)                            | Current REST schemas.                                                                                     |
 
-Gemini is an optional configuration example, not the verified quick-start path. Check [current client availability](https://beliefstate.ai/connect?ai=other) before authenticating or paying. The ClawHub package supplies connection instructions; hosted access must be configured separately. The Postman collection contains no credentials or payment signer.
+Gemini is an optional configuration example, not the verified quick-start path. Check [current client availability](https://beliefstate.ai/connect?ai=other) before authenticating or paying. The ClawHub skill routes stock questions through an existing account connection. Configure hosted access separately. The Postman collection contains no credentials or payment signer.
 
 Explore free coverage and schemas without an account or wallet:
 
@@ -307,7 +307,7 @@ DevShelf lists the [BeliefState Company Coverage API](https://beliefstate.ai/v1/
 
 ## Maintain the catalog
 
-Export the release catalog from the main product's `beliefstate:openai-package-build` command, then run `npm run sync:catalog -- /path/to/release.catalog.json`. This updates the current tool table, prices, Postman requests, registry metadata and schema hashes from one validated inventory. Publish these artifacts after the deployed inventory matches that release.
+Export the release catalog from the main product's `beliefstate:openai-package-build` command, then run `npm run sync:catalog -- /path/to/release.catalog.json`. This updates the current tool table, prices, Postman requests and schema hashes from one validated inventory. Maintain the registry description and version in `server.json`. Publish these artifacts after the deployed inventory matches that release.
 
 Run `npm test` and `npm run demo` before publishing changes. Keep provider namespaces, existing listing identities and saved wallet purchase state unchanged.
 

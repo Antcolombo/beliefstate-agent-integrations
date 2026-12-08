@@ -9,10 +9,13 @@ assert.equal(catalog.version, "beliefstate-distribution-catalog-v1");
 const tools = catalog.account_tools;
 const names = tools.map((tool) => tool.name);
 assert.equal(new Set(names).size, names.length);
-assert(names.every((name) => /^get_[a-z_]+$/.test(name)));
+assert(
+  names.every((name) => name === "search_news" || /^get_[a-z_]+$/.test(name)),
+);
 assert(catalog.wallet_tools.every((name) => names.includes(name)));
 assert(!catalog.wallet_tools.includes("get_account_status"));
-assert(!catalog.wallet_tools.includes("get_research_sample"));
+assert(!catalog.wallet_tools.includes("get_company_snapshot"));
+assert(!catalog.wallet_tools.includes("search_news"));
 for (const tool of tools)
   assert.equal(
     hash(tool),
@@ -33,9 +36,10 @@ const accountOnlyFree = names.filter(
 );
 const pricing = `Wallet pricing is separate: **${cheap} data tools cost 0.02 USDC each**, \`get_comparison\` costs **${amount("get_comparison")}**, and \`get_search_results\` costs **${amount("get_search_results")}** per call. Inspect the [live catalog and exact quotes](https://beliefstate.ai/v1/research) before authorizing payment. Account research uses the separate account prices above.
 
-${free.map((name) => `\`${name}\``).join(", ")} are free on both endpoints. Free account-only tools include ${accountOnlyFree.map((name) => `\`${name}\``).join(", ")}. Account tracking uses \`get_tickers(tracked_only=true)\`. \`get_news\` returns SEC filing metadata. Set \`include_earnings: true\` to include issuer-announced schedules when supported by SEC evidence. Use a news source for general headlines. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.`;
+${free.map((name) => `\`${name}\``).join(", ")} are free on both endpoints. Free account-only tools include ${accountOnlyFree.map((name) => `\`${name}\``).join(", ")}. Account tracking uses \`get_tickers(tracked_only=true)\`. \`get_news\` returns SEC filing metadata. Set \`include_earnings: true\` to include issuer-announced schedules when supported by SEC evidence. Use \`search_news\` on the account endpoint for company and policy news when available. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.`;
 const rows = tools.map((tool) => {
-  const description = tool.description.split(/\.\s/)[0] + ".";
+  const description =
+    tool.description.split(/\.\s+(?=[A-Z])/)[0].replace(/\.$/, "") + ".";
   const access = paid.has(tool.name)
     ? `${amount(tool.name)} (wallet); account billing`
     : catalog.wallet_tools.includes(tool.name)
@@ -73,9 +77,9 @@ for (const [marker, body] of [
 writeFileSync("README.md", readme);
 const server = JSON.parse(readFileSync("server.json", "utf8"));
 assert.equal(server.name, "ai.beliefstate/investor-research");
-server.description = `${tools.length} account tools; ${catalog.wallet_tools.length} wallet tools (${paid.size} paid). Free company snapshots and cited research.`;
-assert(server.description.length <= 100);
-writeFileSync("server.json", JSON.stringify(server, null, 2) + "\n");
+assert(
+  server.description.trim().length > 0 && server.description.length <= 100,
+);
 const testHeader = [{ key: "X-BeliefState-Usage", value: "test" }];
 const request = (name, method, path, description, body) => ({
   name,
