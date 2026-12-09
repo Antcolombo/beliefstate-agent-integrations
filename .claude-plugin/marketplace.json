@@ -1,0 +1,16 @@
+{
+  "name": "beliefstate",
+  "owner": {
+    "name": "BeliefState LLC"
+  },
+  "metadata": {
+    "description": "Stock research tools and skills from BeliefState LLC."
+  },
+  "plugins": [
+    {
+      "name": "beliefstate",
+      "source": "./",
+      "description": "Research stocks by ticker or company name with a connected BeliefState account. Check earnings, filings, valuation, price moves and risks, then compare investment cases."
+    }
+  ]
+}
