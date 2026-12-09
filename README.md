@@ -10,6 +10,36 @@ Research stocks by company name or ticker. Ask “Is NVIDIA overvalued?” or �
 
 See the [dated Broadcom research example](https://beliefstate.ai/guides/ai-investing#track-thesis-changes) and download the two observations as JSON.
 
+## Ask stock questions in your AI
+
+Try “How did Amazon’s margins change last quarter?” and follow up with “What could put those margins at risk?” Your AI chooses when to call the tools. Check its activity for `get_company_snapshot` or `get_news`.
+
+### Claude Code
+
+For a new connection, the GitHub plugin includes the hosted research tools and the stock research skill.
+
+1. [Create a BeliefState API key](https://beliefstate.ai/account?view=overview#api-keys).
+2. Run this command in Claude Code 2.1.275 or later.
+
+   ```text
+   /plugin install beliefstate --marketplace Antcolombo/beliefstate-agent-integrations
+   ```
+
+3. Enter the key in the plugin’s masked configuration field. Keep it out of chat.
+
+### Codex and other clients that support skills
+
+If your client already has the BeliefState tools, skip to step 2. This also works for an existing Claude Code connection.
+
+1. [Connect the account MCP server](https://docs.beliefstate.ai/guides/mcp-server#configure-a-coding-client-with-an-api-key) and check that your client lists `get_company_snapshot`.
+2. In your project directory, install the research skill and select your client.
+
+   ```bash
+   npx skills add Antcolombo/beliefstate-agent-integrations --skill beliefstate-research
+   ```
+
+3. Start a fresh chat and ask about a stock by name or ticker.
+
 ## Connection, authentication and pricing
 
 Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.

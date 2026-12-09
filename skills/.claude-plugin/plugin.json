@@ -1,0 +1,29 @@
+{
+  "name": "beliefstate",
+  "version": "1.0.0",
+  "description": "Research stocks by ticker or company name with a connected BeliefState account. Check earnings, filings, valuation, price moves and risks, then compare investment cases.",
+  "author": {
+    "name": "BeliefState LLC"
+  },
+  "homepage": "https://beliefstate.ai/connect",
+  "privacyPolicyUrl": "https://beliefstate.ai/privacy",
+  "skills": "./beliefstate-research",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "BeliefState API key",
+      "description": "Create a key in your BeliefState account at https://beliefstate.ai/account?view=overview#api-keys. Enter it here to connect the research tools.",
+      "required": true,
+      "sensitive": true
+    }
+  },
+  "mcpServers": {
+    "beliefstate": {
+      "type": "http",
+      "url": "https://beliefstate.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${user_config.api_key}"
+      }
+    }
+  }
+}
