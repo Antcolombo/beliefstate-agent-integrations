@@ -68,6 +68,14 @@ Google moved individual Gemini CLI users to Antigravity. Its announcement lists 
 
 If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. A clean install of [release 1.2.1](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.1) passed these checks. Account authentication and a completed stock call still need verification in your tenant.
 
+### Muse by Meta
+
+Connect the free SEC filings tool to your personal Muse account. This setup works without a BeliefState account, API key, or wallet.
+
+1. Open a Muse chat and send “Create a personal connector named BeliefState for SEC filings. Use Streamable HTTP MCP at `https://beliefstate.ai/v1/research/mcp` with no authentication. Enable only `get_news`. Use the ticker when I ask about a company’s filings or announced earnings dates.”
+2. Allow Muse to contact `beliefstate.ai` when it asks. To check the connection, ask “Use BeliefState to find a recent Netflix SEC filing.” Look in the activity for a completed `get_news` call for `NFLX` and open the returned SEC link.
+3. Start a fresh chat and ask a stock question in your own words. Muse chooses which tools to use on each question.
+
 ### Perplexity Computer
 
 In **Plugins → Add custom → Import plugin from GitHub**, paste [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations). Check that the import lists the `beliefstate-research` skill and the `beliefstate` connector. Connect the server with your BeliefState account. If your workspace requires a separate connector, add `https://beliefstate.ai/mcp` under **Add custom → Add MCP connector → Remote**, choose **API Key** under **Advanced**, and enter your BeliefState key there. Ask about a stock and check for a completed `get_company_snapshot` call. [Perplexity’s plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
