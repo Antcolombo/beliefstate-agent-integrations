@@ -1,0 +1,27 @@
+{
+  "name": "beliefstate",
+  "displayName": "BeliefState",
+  "version": "1.0.1",
+  "description": "Research stocks by ticker or company name. Check earnings, filings, valuation, price moves and risks, then compare cited investment cases.",
+  "author": {
+    "name": "BeliefState LLC"
+  },
+  "homepage": "https://beliefstate.ai/connect",
+  "license": "MIT",
+  "logo": "assets/icon.png",
+  "skills": "./beliefstate-research",
+  "mcpServers": ".cursor-plugin/mcp.json",
+  "variables": {
+    "type": "object",
+    "properties": {
+      "BELIEFSTATE_API_KEY": {
+        "type": "string",
+        "title": "BeliefState API key",
+        "description": "Use your BeliefState account API key to connect to the stock research server."
+      }
+    },
+    "required": [
+      "BELIEFSTATE_API_KEY"
+    ]
+  }
+}

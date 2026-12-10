@@ -64,6 +64,16 @@ Install the stock research skill and account MCP server from GitHub in Antigravi
 
 Google moved individual Gemini CLI users to Antigravity. Its announcement lists the Gemini Code Assist licenses that retain Gemini CLI access. [Google’s transition notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
 
+### Perplexity Computer
+
+In **Plugins → Add custom → Import plugin from GitHub**, paste [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations). Check that the import lists the `beliefstate-research` skill and the `beliefstate` connector. Connect the server with your BeliefState account. If your workspace requires a separate connector, add `https://beliefstate.ai/mcp` under **Add custom → Add MCP connector → Remote**, choose **API Key** under **Advanced**, and enter your BeliefState key there. Ask about a stock and check for a completed `get_company_snapshot` call. [Perplexity’s plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
+
+To upload a file instead, download the [stock research plugin ZIP](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/download/agent-plugin-v1.0.0/beliefstate-agent-plugin-1.0.0.zip) and choose **Add custom → Upload plugin or skill**. It contains one skill and one connector. You still need to connect your account.
+
+### Cursor and Grok Build
+
+In **Customize → From GitHub Repository**, enter [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations) and install **beliefstate**. Under **Plugins → Configure**, enter your [BeliefState API key](https://beliefstate.ai/account?view=overview#api-keys). Start a new chat and ask “What do the latest Netflix filings show?” Check for a completed `get_news` call. [Install from a repository](https://docs.grok.com/build/agents-window/skills#installing-skills-from-a-repository)
+
 ## Connection, authentication and pricing
 
 Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.
