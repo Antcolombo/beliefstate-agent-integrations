@@ -1,0 +1,18 @@
+{
+  "mcpServers": {
+    "beliefstate": {
+      "serverUrl": "https://beliefstate.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}"
+      },
+      "variables": [
+        {
+          "name": "BELIEFSTATE_API_KEY",
+          "title": "BeliefState API key",
+          "description": "Enter the API key for the BeliefState account you want to use for stock research.",
+          "link": "https://beliefstate.ai/account?view=overview#api-keys"
+        }
+      ]
+    }
+  }
+}
