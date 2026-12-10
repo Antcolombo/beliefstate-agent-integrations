@@ -22,6 +22,7 @@ test("the Cursor marketplace resolves the skill and a user-configured account co
   assert.equal(plugin.version, json(`${entry.source}/.claude-plugin/plugin.json`).version);
   assert.match(read(`${entry.source}/${plugin.skills}/SKILL.md`), /^name: beliefstate-research$/m);
   const { beliefstate } = json(`${entry.source}/${plugin.mcpServers}`).mcpServers;
+  assert.deepEqual(json(".mcp.json").mcpServers, { beliefstate });
   assert.equal(beliefstate.url, endpoint);
   assert.equal(beliefstate.headers.Authorization, "Bearer ${BELIEFSTATE_API_KEY}");
   assert.deepEqual(plugin.variables.required, ["BELIEFSTATE_API_KEY"]);
