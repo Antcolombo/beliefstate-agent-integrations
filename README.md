@@ -113,7 +113,7 @@ The account transport can advertise research context, model and conversation fie
 | `get_changes` | Retrieves the ordered research change journal for a company, subject, case or explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
 | `get_companies` | Find SEC-registered U.S. companies and selected verified international listings by symbol or name. | Free |
 | `get_company_facts` | Returns retained financial facts, company references, segment metrics, operating KPIs, management guidance and site milestones for one ticker. | 0.02 USDC (wallet); account billing |
-| `get_company_snapshot` | Use this for stock research by ticker or company name, including short questions and follow-ups about valuation, buy or sell considerations, outlook, risks, price moves, earnings or reported results. | Free; account only |
+| `get_company_snapshot` | Use this for stock research by ticker or company name, including short questions and follow-ups about earnings, results or risks. | Free; account only |
 | `get_comparison` | Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. | 0.50 USDC (wallet); account billing |
 | `get_context_assessment` | Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage limitations. | 0.02 USDC (wallet); account billing |
 | `get_economic_calendar` | Retrieves retained US economic events in one ticker research scope. | 0.02 USDC (wallet); account billing |
