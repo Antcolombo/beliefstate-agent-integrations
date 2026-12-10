@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "beliefstate": {
+      "url": "https://beliefstate.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}"
+      }
+    }
+  }
+}

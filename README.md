@@ -78,6 +78,8 @@ To upload a file instead, download the [stock research plugin ZIP](https://githu
 
 In **Customize → From GitHub Repository**, enter [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations) and install **beliefstate**. Under **Plugins → Configure**, enter your [BeliefState API key](https://beliefstate.ai/account?view=overview#api-keys). Start a new chat and ask “What do the latest Netflix filings show?” Check for a completed `get_news` call. [Install from a repository](https://docs.grok.com/build/agents-window/skills#installing-skills-from-a-repository)
 
+For the Grok Build terminal, supply your BeliefState account key as `BELIEFSTATE_API_KEY` through your secret manager and run `grok plugin install Antcolombo/beliefstate-agent-integrations`. Verify that `grok inspect --json` shows both the `beliefstate-research` skill and the `beliefstate` HTTP server at `https://beliefstate.ai/mcp`.
+
 ## Connection, authentication and pricing
 
 Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.
