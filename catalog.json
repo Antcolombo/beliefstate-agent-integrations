@@ -1,6 +1,6 @@
 {
   "version": "beliefstate-distribution-catalog-v1",
-  "source_commit": "0ad60ae9884cb65b4b5d4a900bc6dafd0a02aaf0",
+  "source_commit": "03e232051bbd6ce5b2507e045fb49e722661464d",
   "api_contract_version": "2026-11-08",
   "mcp_server_version": "0.6.0",
   "account_tools": [
@@ -84,14 +84,14 @@
   ],
   "schema_hashes": {
     "get_account_status": "323adfcd8219af8c8632e7b9d19ab492a11beb99ade16b1b5ee95cf96b94d183",
-    "get_brief": "f66d8382d15a8cb93e82ca6069df1e5b00f79a7c0f91477d243bef51d3997a37",
+    "get_brief": "f8a6b4556301e52aabbeefd1a5e63f900186c352ed40f707f982a867a96b9813",
     "get_case": "15d1689c1d48fb0a73d7a4dfb13d4c8285dd5bd066cec3c4b4be143068b22c45",
     "get_cases": "2231a63b1c7d0c97997c54f9eaf4a7d18c6f39f0036641cc67915646d7892d42",
     "get_catalysts": "8c43ac7e0e265834e14cb6a26aa4da256c0202543cd00e964ea8d0ccbf58ec1d",
     "get_changes": "faf8e408f412e396ce1451d5d8ca5eac2d1dd33a01feaba5cb91db2839854d6e",
     "get_companies": "4aa7b6172922028be4390ae62bf87033b847ee4d6e1ed9baa4784fa04388e127",
     "get_company_facts": "75d78cf9830e693147a3222810c76bc8271b70114940c3dab2d83105388bec03",
-    "get_company_snapshot": "fce9fe5cde61c3f897bdf41d65becca78751dc465317d07877914c20661efda4",
+    "get_company_snapshot": "647dc6185b46223d19d070b600484020ea752f05fa9350548866e2cba9a530d0",
     "get_comparison": "92bb2724e6874f8b972f0b9669ed6a0da94ceded686b9212d87ba7e55ff6a38e",
     "get_context_assessment": "029b73603d1dd43c0605a6db2f232e42785c80160d03a24380b6557a1055300d",
     "get_economic_calendar": "62461dcffd4b66cb3f1c70c2051a730b353dc35b49de666c361d27181245dcc1",
@@ -108,6 +108,6 @@
     "get_subjects": "cf467524929778c26b83e581b94fd72fab42cc0fafe20b2f8ad997595413b1f6",
     "get_tickers": "56c5aeb8aeb59f0611686c1b12460d09ecd8f9a8fe712013360ef45f09814226",
     "get_visual": "0bfd3d50383dec8afe910320f24b492c78233087efae0325f335371f7deb2bd4",
-    "search_news": "b8162a9d4033a903de6ff36833db1de00f8d78d34841d98b5bd0f6589e4005a7"
+    "search_news": "20843610586b075ecc3c6b9f226c83288864b56955279e3ef9934ead8f5d27fe"
   }
 }

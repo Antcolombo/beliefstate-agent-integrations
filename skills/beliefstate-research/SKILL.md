@@ -19,6 +19,11 @@ Check issuer disclosures before attributing a move. Cite dates, sources and
 coverage gaps. Honor a named source. Use a live market source for live quotes.
 Skip passing company mentions and rewriting tasks.
 
+For current buy, sell, short, valuation, outlook or price-move questions, set
+`check_counterevidence: true` on each company's snapshot when supported.
+Check the strongest opposing case. Verify reports and responses with primary
+sources, flag gaps and preserve the requested date for historical questions.
+
 Use `get_brief` for published investor views and `get_search_results` for
 themes. State the cost and wait for authorization before using allowance or
 credits. Keep credentials and private portfolio details out of tool arguments.

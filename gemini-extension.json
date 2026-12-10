@@ -1,6 +1,6 @@
 {
   "name": "beliefstate-agent-integrations",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Stock research by ticker or company name. Check earnings, filings, risks and cited investor views.",
   "mcpServers": {
     "beliefstate": {
