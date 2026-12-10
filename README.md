@@ -64,6 +64,10 @@ Install the stock research skill and account MCP server from GitHub in Antigravi
 
 Google moved individual Gemini CLI users to Antigravity. Its announcement lists the Gemini Code Assist licenses that retain Gemini CLI access. [Google’s transition notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
 
+### Gemini CLI
+
+If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. A clean install of [release 1.2.1](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.1) passed these checks. Account authentication and a completed stock call still need verification in your tenant.
+
 ### Perplexity Computer
 
 In **Plugins → Add custom → Import plugin from GitHub**, paste [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations). Check that the import lists the `beliefstate-research` skill and the `beliefstate` connector. Connect the server with your BeliefState account. If your workspace requires a separate connector, add `https://beliefstate.ai/mcp` under **Add custom → Add MCP connector → Remote**, choose **API Key** under **Advanced**, and enter your BeliefState key there. Ask about a stock and check for a completed `get_company_snapshot` call. [Perplexity’s plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
@@ -352,10 +356,10 @@ Run the offline safety checks with `npm test`.
 | [Published Claude connector](https://claude.ai/directory/beliefstate)              | Connect through Claude's supported directory path.                                                        |
 | [ClawHub connection package](skills/beliefstate-research/SKILL.md)                 | Stock research triggers and instructions for the hosted account tools.                                                        |
 | [Postman collection](postman/beliefstate.postman_collection.json)                  | Free discovery and typed tool contracts.                                                                  |
-| [gemini-extension.json](gemini-extension.json)                                     | Optional Gemini CLI configuration example; native authentication and research delivery remain unverified. |
+| [Gemini CLI extension](#gemini-cli)                                                | Install the stock research skill and hosted account connector for eligible Gemini CLI licenses.           |
 | [OpenAPI contract](https://beliefstate.ai/openapi.json)                            | Current REST schemas.                                                                                     |
 
-Gemini is an optional configuration example, not the verified quick-start path. Check [current client availability](https://beliefstate.ai/connect?ai=other) before authenticating or paying. The ClawHub skill routes stock questions through an existing account connection. Configure hosted access separately. The Postman collection contains no credentials or payment signer.
+The ClawHub skill routes stock questions through an existing account connection. Configure hosted access separately. The Postman collection contains no credentials or payment signer.
 
 Explore free coverage and schemas without an account or wallet:
 
@@ -374,6 +378,8 @@ DevShelf lists the [BeliefState Company Coverage API](https://beliefstate.ai/v1/
 Export the release catalog from the main product's `beliefstate:openai-package-build` command, then run `npm run sync:catalog -- /path/to/release.catalog.json`. This updates the current tool table, prices, Postman requests and schema hashes from one validated inventory. Maintain the registry description and version in `server.json`. Publish these artifacts after the deployed inventory matches that release.
 
 Run `npm test` and `npm run demo` before publishing changes. Keep provider namespaces, existing listing identities and saved wallet purchase state unchanged.
+
+Gemini CLI installs the latest GitHub release by default. Keep one platform-independent archive on that release, with `gemini-extension.json`, `GEMINI.md` and the research skill at their repository paths. Match the release tag to the version in `gemini-extension.json`. When publishing a ZIP for another client, leave the Gemini-compatible release marked Latest. Verify a fresh install from the repository URL without a version override. [Google’s extension release guide](https://github.com/google-gemini/gemini-cli/blob/main/docs/extensions/releasing.md)
 
 ## Support
 
