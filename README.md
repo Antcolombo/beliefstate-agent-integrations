@@ -54,6 +54,16 @@ If your client already has the BeliefState tools, skip to step 2. This also work
 
 3. Start a fresh chat and ask about a stock by name or ticker.
 
+### Google Antigravity
+
+Install the stock research skill and account MCP server from GitHub in Antigravity CLI.
+
+1. Run `agy plugin install https://github.com/Antcolombo/beliefstate-agent-integrations`.
+2. Open `/plugin`, enable BeliefState, and enter your BeliefState API key in the configuration dialog. The dialog links to your account’s key settings.
+3. Ask “What do the latest Netflix filings show?” and check the tool activity for `get_news`.
+
+Google moved individual Gemini CLI users to Antigravity. Its announcement lists the Gemini Code Assist licenses that retain Gemini CLI access. [Google’s transition notice](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli/)
+
 ## Connection, authentication and pricing
 
 Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.
