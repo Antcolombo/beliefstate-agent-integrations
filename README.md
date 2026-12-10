@@ -14,6 +14,16 @@ See the [dated Broadcom research example](https://beliefstate.ai/guides/ai-inves
 
 Try “How did Amazon’s margins change last quarter?” and follow up with “What could put those margins at risk?” Your AI chooses when to call the tools. Check its activity for `get_company_snapshot` or `get_news`.
 
+### ChatGPT
+
+Connect [BeliefState in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aac2e7529fc819188f331a42e6d0a91) and sign in to your BeliefState account. ChatGPT chooses tools for each question.
+
+To give it a standing preference on web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. Enable custom instructions if prompted, add the following to your existing instructions, and save. [OpenAI’s custom instructions guide](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
+
+> When I ask about a stock by name or ticker, including follow-ups and comparisons, use BeliefState’s free company snapshot or SEC filings when relevant. Honor any source I explicitly request. Ask me before using paid research.
+
+Try “What do Netflix’s latest filings say about margins?” in a new chat. Look for a completed BeliefState tool call in the activity. A link to an SEC filing alone doesn’t identify which tool found it.
+
 ### Claude Code
 
 For a new connection, the GitHub plugin includes the hosted research tools and the stock research skill.
