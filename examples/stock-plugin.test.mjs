@@ -19,6 +19,7 @@ test("the Cursor marketplace resolves the skill and a user-configured account co
   const [entry] = json(".cursor-plugin/marketplace.json").plugins;
   const plugin = json(`${entry.source}/.cursor-plugin/plugin.json`);
   assert.equal(plugin.name, entry.name);
+  assert.equal(plugin.version, json(`${entry.source}/.claude-plugin/plugin.json`).version);
   assert.match(read(`${entry.source}/${plugin.skills}/SKILL.md`), /^name: beliefstate-research$/m);
   const { beliefstate } = json(`${entry.source}/${plugin.mcpServers}`).mcpServers;
   assert.equal(beliefstate.url, endpoint);
