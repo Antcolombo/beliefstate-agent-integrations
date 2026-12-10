@@ -27,6 +27,20 @@ For a new connection, the GitHub plugin includes the hosted research tools and t
 
 3. Enter the key in the plugin’s masked configuration field. Keep it out of chat.
 
+### GitHub Copilot CLI
+
+For a new connection, install the stock research skill and hosted MCP server together.
+
+1. [Create a BeliefState API key](https://beliefstate.ai/account?view=overview#api-keys) and make it available as `BELIEFSTATE_API_KEY` in Copilot’s environment through your secret manager.
+2. Add the BeliefState marketplace and install the plugin.
+
+   ```bash
+   copilot plugin marketplace add Antcolombo/beliefstate-agent-integrations
+   copilot plugin install beliefstate@beliefstate
+   ```
+
+3. Run `copilot mcp get beliefstate` to check that the plugin points to `https://beliefstate.ai/mcp`. Start a new session and ask “What do the latest Netflix filings show?” Check the tool activity for a successful `get_news` call.
+
 ### Codex and other clients that support skills
 
 If your client already has the BeliefState tools, skip to step 2. This also works for an existing Claude Code connection.
