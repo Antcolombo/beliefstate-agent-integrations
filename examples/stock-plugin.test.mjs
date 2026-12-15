@@ -7,6 +7,18 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 const json = (path) => JSON.parse(read(path));
 const endpoint = "https://beliefstate.ai/mcp";
 
+test("stock plugins and Gemini share one account research guide", () => {
+  const skill = read("skills/beliefstate-research/SKILL.md");
+  const guide = skill.split("# Stock research with BeliefState\n\n")[1];
+  assert.ok(guide);
+  assert.equal(read("GEMINI.md"), `# BeliefState\n\n${guide}`);
+  for (const tool of ["get_companies", "get_company_snapshot", "get_news", "search_news"]) {
+    assert.ok(guide.includes(`\`${tool}\``), tool);
+  }
+  assert.match(guide, /wait for authorization before using allowance or\s+credits/);
+  assert.equal(json("gemini-extension.json").mcpServers.beliefstate.httpUrl, endpoint);
+});
+
 test("the portable plugin imports one account connector without fixed headers", () => {
   assert.equal(json("plugin.json").name, "beliefstate");
   assert.deepEqual(json("mcp.json").mcpServers, {
