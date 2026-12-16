@@ -26,9 +26,22 @@ supported. If the snapshot lacks that option or leaves gaps, check
 `search_news` when available and verify the opposing case with primary sources.
 Cite dates, sources and coverage gaps. Preserve historical cutoffs.
 
-Use `get_brief` for published investor views and `get_search_results` for
-themes. State the cost and wait for authorization before using allowance or
-credits. Keep credentials and private portfolio details out of tool arguments.
+For a broad request like “I need stock ideas,” offer the [free comparison](https://beliefstate.ai/guides/ai-investing#first-research)
+and ask which theme or time period to explore. Use `get_search_results`
+for a theme and `get_brief` for investor views on a specific company.
+State the cost and wait for authorization before using allowance or credits.
+
+For [stock ideas published this week](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas),
+make one approved `get_changes` call with `corpus=released`, `domain=author_view`,
+`event_kind=case_recorded`, `limit=10` and `changed_since` set to Monday at
+00:00 UTC. If the tool supports `published_from`, set it to the same Monday.
+If the user declines, the call fails or `data.status` differs from `available`,
+say you couldn’t check, offer the free comparison and stop.
+Check publication dates. Include only stocks identified in source titles or
+summaries. Cite the sources, flag partial results and stop after one page.
+If none qualify, say so for this page only and offer the free comparison.
+
+Keep credentials and private portfolio details out of tool arguments.
 Use the connected server's current schemas and respect access limits.
 
 Setup and wallet access: https://docs.beliefstate.ai/guides/mcp-server.
