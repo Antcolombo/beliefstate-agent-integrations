@@ -2,6 +2,8 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/antcolombo-beliefstate-agent-integrations-14yb24?v=22eba6ff15b9deea5fc43a06130a3c8d)](https://m8ven.ai/mcp/antcolombo-beliefstate-agent-integrations-14yb24?s=readme)
 
+Need stock ideas? [Compare three past stock ideas](https://beliefstate.ai/guides/ai-investing#first-research) with company reports for free. To find ideas by theme, ask “What stock ideas are tied to AI spending?” For [this week’s ideas](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas), confirm the cost before using your plan allowance or credits.
+
 Research stocks by company name or ticker. Ask “Is NVIDIA overvalued?” or “Why did AMD move?” and follow up about earnings, risks or the investment case. The account MCP server offers free company snapshots and SEC filing links. Confirm the cost before opening metered research.
 
 - **Research with evidence:** read attributed investment cases with source links, dates and explicit coverage gaps.
