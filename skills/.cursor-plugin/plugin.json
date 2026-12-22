@@ -1,8 +1,8 @@
 {
   "name": "beliefstate",
   "displayName": "BeliefState",
-  "version": "1.0.3",
-  "description": "Research stocks by ticker or company name. Check earnings, filings, valuation, price moves and risks, then compare cited investment cases.",
+  "version": "1.0.4",
+  "description": "Use your BeliefState account to compare cited analyst research, dated investor theses, price targets and risks. Check earnings and SEC filings by ticker.",
   "author": {
     "name": "BeliefState LLC"
   },

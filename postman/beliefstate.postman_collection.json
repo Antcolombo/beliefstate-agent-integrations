@@ -214,6 +214,62 @@
       }
     },
     {
+      "name": "get_credit_dispersion contract",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-BeliefState-Usage",
+            "value": "test"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/research/get_credit_dispersion",
+        "description": "Free typed input/output contract. Research POST price: 0.02 USDC. This GET does not purchase research."
+      }
+    },
+    {
+      "name": "get_lender_credibility contract",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-BeliefState-Usage",
+            "value": "test"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/research/get_lender_credibility",
+        "description": "Free typed input/output contract. Research POST price: 0.02 USDC. This GET does not purchase research."
+      }
+    },
+    {
+      "name": "get_credit_markdowns contract",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-BeliefState-Usage",
+            "value": "test"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/research/get_credit_markdowns",
+        "description": "Free typed input/output contract. Research POST price: 0.02 USDC. This GET does not purchase research."
+      }
+    },
+    {
+      "name": "get_credit_marks contract",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "X-BeliefState-Usage",
+            "value": "test"
+          }
+        ],
+        "url": "{{baseUrl}}/v1/research/get_credit_marks",
+        "description": "Free typed input/output contract. Research POST price: 0.02 USDC. This GET does not purchase research."
+      }
+    },
+    {
       "name": "get_economic_calendar contract",
       "request": {
         "method": "GET",

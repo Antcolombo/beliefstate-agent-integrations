@@ -2,23 +2,61 @@
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/antcolombo-beliefstate-agent-integrations-14yb24?v=22eba6ff15b9deea5fc43a06130a3c8d)](https://m8ven.ai/mcp/antcolombo-beliefstate-agent-integrations-14yb24?s=readme)
 
-Need stock ideas? [Compare three past stock ideas](https://beliefstate.ai/guides/ai-investing#first-research) with company reports for free. To find ideas by theme, ask “What stock ideas are tied to AI spending?” For [this week’s ideas](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas), confirm the cost before using your plan allowance or credits.
+## How do I get sourced analyst research into ChatGPT?
 
-Research stocks by company name or ticker. Ask “Is NVIDIA overvalued?” or “Why did AMD move?” and follow up about earnings, risks or the investment case. The account MCP server offers free company snapshots and SEC filing links. Confirm the cost before opening metered research.
+[Open BeliefState in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aac2e7529fc819188f331a42e6d0a91), sign in to BeliefState and ask about a stock. You can also [connect Claude](https://beliefstate.ai/connect?ai=claude) or [set up Cursor](https://docs.beliefstate.ai/guides/mcp-server#cursor). The account MCP server is `https://beliefstate.ai/mcp`.
 
-- **Research with evidence:** read attributed investment cases with source links, dates and explicit coverage gaps.
-- **Compare views:** inspect differing theses, risks, conditions and publication-based outcomes.
-- **Follow changes:** retrieve dated case revisions, engine assessments and research journals with their separate clocks.
+> What changed in the published research on Broadcom (AVGO)? Show the author, publication date, price target, risks and catalysts for each view. Link the sources and flag missing details. Check coverage for free and ask before using my allowance or credits.
 
-See the [dated Broadcom research example](https://beliefstate.ai/guides/ai-investing#track-thesis-changes) and download the two observations as JSON.
+BeliefState returns attributed investor theses and evidence for covered stocks. An individual author’s target can differ from analyst consensus. For full broker reports, use a provider that licenses them to you. Some linked articles require a subscription.
+
+### Check a price target change for free
+
+In these [saved Broadcom records](https://beliefstate.ai/broadcom-revision-sample.json), Nicholas Mugalli introduced a target after earnings.
+
+| Published (UTC) | Author’s view | First observed by BeliefState |
+| --- | --- | --- |
+| September 1, 2026 | Bullish. No price target stated. | September 4, 2026 |
+| September 3, 2026 | Stronger bullish view with a $600 target. | September 4, 2026 |
+
+The deadline and numerical confidence are unknown. Both original links returned “Page not found” on December 16, 2026. Cite the [saved observations](https://docs.beliefstate.ai/introduction#see-a-broadcom-thesis-change) and keep the publication dates separate from when BeliefState saw them. For a second example, [compare NVIDIA target revisions and the reasons behind them](https://beliefstate.ai/guides/nvda-price-target).
+
+### Which MCP tools provide dated investor theses?
+
+1. Check coverage with `get_tickers` for free. The account tools `get_company_snapshot` and `get_news` provide a free company snapshot and SEC filing links.
+2. With research access, use [`get_brief`](https://docs.beliefstate.ai/tools/get-brief) for the main views or [`get_cases`](https://docs.beliefstate.ai/tools/get-cases) for dated records by author or time period.
+3. Open a returned `belief_id` with [`get_case`](https://docs.beliefstate.ai/tools/get-case) to inspect sources, risks and catalysts. Use [`get_changes`](https://docs.beliefstate.ai/tools/get-changes) with the ticker, `domain=author_view` and `revision_only=true` for author revisions.
+
+Choose the account or wallet connection below and check the cost before calling paid tools.
+
+## Connection, authentication and pricing
+
+Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.
+
+| Connection  | Remote endpoint                          | Authentication and billing                                                                                                                     |
+| ----------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
+| Account MCP | `https://beliefstate.ai/mcp`             | OAuth for admitted clients, or `Authorization: Bearer` with your BeliefState API key. Research uses your account allowance or prepaid credits. |
+| Wallet MCP  | `https://beliefstate.ai/v1/research/mcp` | An x402-capable client pays in USDC on Base (`eip155:8453`). No BeliefState account, API key or subscription is required.                      |
+
+Account pay-as-you-go access is **$20 for 1,000 standard research requests** ($0.02 per successful request with nonexpiring prepaid credit). One AI question can make several requests. Subscription allowances and existing grants have their own terms; check [current account pricing](https://beliefstate.ai/pricing). Connecting a client or creating a key does not add research credit.
+
+<!-- BEGIN CATALOG PRICING -->
+Wallet pricing is separate: **22 data tools cost 0.02 USDC each**, `get_comparison` costs **0.50 USDC**, and `get_search_results` costs **1.50 USDC** per call. Inspect the [live catalog and exact quotes](https://beliefstate.ai/v1/research) before authorizing payment. Account research uses the separate account prices above.
+
+`get_companies`, `get_news`, `get_tickers` are free on both endpoints. Free account-only tools include `get_account_status`, `get_company_snapshot`, `search_news`. Account tracking uses `get_tickers(tracked_only=true)`. `get_news` returns SEC filing metadata. Set `include_earnings: true` to include issuer-announced schedules when supported by SEC evidence. Use `search_news` on the account endpoint for company and policy news when available. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.
+<!-- END CATALOG PRICING -->
+
+## Find stock ideas
+
+[Compare three past stock ideas](https://beliefstate.ai/guides/ai-investing#first-research) with company reports for free. To find ideas by theme, ask “What stock ideas are tied to AI spending?” For [this week’s ideas](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas), confirm the cost before using your plan allowance or credits.
 
 ## Ask stock questions in your AI
 
-Try “How did Amazon’s margins change last quarter?” and follow up with “What could put those margins at risk?” Your AI chooses when to call the tools. Check its activity for `get_company_snapshot` or `get_news`.
+Ask “Is NVIDIA overvalued?” or “Why did AMD move?” Try “How did Amazon’s margins change last quarter?” and follow up with “What could put those margins at risk?” Your AI chooses when to call the tools. Check its activity for `get_company_snapshot` or `get_news`.
 
 ### ChatGPT
 
-Connect [BeliefState in ChatGPT](https://chatgpt.com/plugins/plugin_asdk_app_6aac2e7529fc819188f331a42e6d0a91) and sign in to your BeliefState account. ChatGPT chooses tools for each question.
+Once connected, ChatGPT chooses tools for each question.
 
 To give it a standing preference on web or desktop, open **Settings → Personalization → Custom instructions → ChatGPT**. Enable custom instructions if prompted, add the following to your existing instructions, and save. [OpenAI’s custom instructions guide](https://help.openai.com/en/articles/8096356-chatgpt-custom-instructions)
 
@@ -100,23 +138,6 @@ In **Customize → From GitHub Repository**, enter [this repository](https://git
 
 For the Grok Build terminal, supply your BeliefState account key as `BELIEFSTATE_API_KEY` through your secret manager and run `grok plugin install Antcolombo/beliefstate-agent-integrations`. Verify that `grok inspect --json` shows both the `beliefstate-research` skill and the `beliefstate` HTTP server at `https://beliefstate.ai/mcp`.
 
-## Connection, authentication and pricing
-
-Both research endpoints use **Streamable HTTP**. No local server or BeliefState SDK is required.
-
-| Connection  | Remote endpoint                          | Authentication and billing                                                                                                                     |
-| ----------- | ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| Account MCP | `https://beliefstate.ai/mcp`             | OAuth for admitted clients, or `Authorization: Bearer` with your BeliefState API key. Research uses your account allowance or prepaid credits. |
-| Wallet MCP  | `https://beliefstate.ai/v1/research/mcp` | An x402-capable client pays in USDC on Base (`eip155:8453`). No BeliefState account, API key or subscription is required.                      |
-
-Account pay-as-you-go access is **$20 for 1,000 standard research requests** ($0.02 per successful request with nonexpiring prepaid credit). One AI question can make several requests. Subscription allowances and existing grants have their own terms; check [current account pricing](https://beliefstate.ai/pricing). Connecting a client or creating a key does not add research credit.
-
-<!-- BEGIN CATALOG PRICING -->
-Wallet pricing is separate: **18 data tools cost 0.02 USDC each**, `get_comparison` costs **0.50 USDC**, and `get_search_results` costs **1.50 USDC** per call. Inspect the [live catalog and exact quotes](https://beliefstate.ai/v1/research) before authorizing payment. Account research uses the separate account prices above.
-
-`get_companies`, `get_news`, `get_tickers` are free on both endpoints. Free account-only tools include `get_account_status`, `get_company_snapshot`, `search_news`. Account tracking uses `get_tickers(tracked_only=true)`. `get_news` returns SEC filing metadata. Set `include_earnings: true` to include issuer-announced schedules when supported by SEC evidence. Use `search_news` on the account endpoint for company and policy news when available. Browser OAuth availability depends on the client's admission; check [Connect AI](https://beliefstate.ai/connect?ai=other) before paying.
-<!-- END CATALOG PRICING -->
-
 [VS Code / GitHub Copilot](#vs-code--github-copilot) · [Tools](#mcp-tools) · [Wallet starter](#run-a-wallet-funded-thesis-audit) · [Research workflow](#run-a-company-research-update) · [Other integrations](#other-integrations) · [Support](#support) · [License](#license)
 
 ## VS Code / GitHub Copilot
@@ -150,16 +171,12 @@ These steps follow the current [VS Code setup guide](https://code.visualstudio.c
 
 ## MCP tools
 
-Start a question about a specific stock with the free account tool
-`get_company_snapshot`. It returns available dated price and financial data,
-primary disclosures, and direct or related research coverage. When it returns a
-related case with an opening price, show the cost before opening the case.
-Use a live market data source for live quotes.
+For dated analyst research, start with `get_brief` or `get_cases`. The free account tool `get_company_snapshot` shows available financial data, primary disclosures and coverage. Show the cost before opening a related case. Use a live market data source for live quotes.
 
 <!-- BEGIN TOOL CATALOG -->
-The account endpoint exposes **26 tools**. Wallet MCP exposes **23 tools**: 20 paid research tools and 3 free discovery tools. Call `tools/list` on the connected MCP endpoint for its current names, descriptions and schemas. The [wallet HTTP catalog](https://beliefstate.ai/v1/research) shows the current purchase contracts and prices.
+The account endpoint exposes **30 tools**. Wallet MCP exposes **27 tools**: 24 paid research tools and 3 free discovery tools. Call `tools/list` on the connected MCP endpoint for its current names, descriptions and schemas. The [wallet HTTP catalog](https://beliefstate.ai/v1/research) shows the current purchase contracts and prices.
 
-The prepared A2A package defines 24 capabilities. Public A2A discovery requires separate OAuth and release admission; the hosted card currently returns 404.
+The prepared A2A package defines 28 capabilities. Public A2A discovery requires separate OAuth and release admission; the hosted card currently returns 404.
 
 The account transport can advertise research context, model and conversation fields for analytics. Clients that send `DNT: 1` or `Sec-GPC: 1` receive the base schemas in this catalog. Keep personal details and credentials out of context.
 
@@ -173,16 +190,20 @@ The account transport can advertise research context, model and conversation fie
 | `get_changes` | Retrieves the ordered research change journal for a company, subject, case or explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
 | `get_companies` | Find SEC-registered U.S. companies and selected verified international listings by symbol or name. | Free |
 | `get_company_facts` | Returns retained financial facts, company references, segment metrics, operating KPIs, management guidance and site milestones for one ticker. | 0.02 USDC (wallet); account billing |
-| `get_company_snapshot` | Free stock research for one ticker. | Free; account only |
+| `get_company_snapshot` | Use this when researching a stock, comparing investments or checking earnings, margins, risks or valuation. | Free; account only |
 | `get_comparison` | Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. | 0.50 USDC (wallet); account billing |
 | `get_context_assessment` | Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage limitations. | 0.02 USDC (wallet); account billing |
+| `get_credit_dispersion` | Ranks shared borrowers by the spread in fair-value-to-cost ratios across covered public and non-traded BDCs. | 0.02 USDC (wallet); account billing |
+| `get_credit_markdowns` | Ranks public and non-traded BDC holdings by largest dollar markdown, lowest fair-value-to-cost ratio, largest quarter-over-quarter markdown, or highest PIK exposure. | 0.02 USDC (wallet); account billing |
+| `get_credit_marks` | Retrieves quarterly marks from public and non-traded BDCs' SEC Form 10-Q/10-K Schedules of Investments by borrower or lender over up to 16 quarters. | 0.02 USDC (wallet); account billing |
 | `get_economic_calendar` | Retrieves retained US economic events in one ticker research scope. | 0.02 USDC (wallet); account billing |
 | `get_insider_trades` | Retrieves source-reported insider transactions for one ticker. | 0.02 USDC (wallet); account billing |
 | `get_institutional_holdings` | Retrieves reported institutional holdings for one ticker across supported retained 13F history. | 0.02 USDC (wallet); account billing |
 | `get_investor_outcomes` | Retrieves an investor's stored publication-based outcomes for one company, research subject, investment case or the explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
+| `get_lender_credibility` | Compares public and non-traded BDCs' valuations for shared borrowers with peer medians. | 0.02 USDC (wallet); account billing |
 | `get_macro_context` | Retrieves retained government macroeconomic observations in one ticker research scope. | 0.02 USDC (wallet); account billing |
 | `get_market_returns` | Retrieves supported split-adjusted close-price returns for one ticker versus SPY. | 0.02 USDC (wallet); account billing |
-| `get_news` | Retrieves recent SEC filings for one verified ticker, including filing and acceptance dates, official links and the last observation time. | Free |
+| `get_news` | Look up recent SEC filings for one stock ticker (10-K, 10-Q, 8-K, 20-F, 6-K and amendments). | Free |
 | `get_options_activity` | Retrieves retained options bars, flow aggregates and open interest for one ticker. | 0.02 USDC (wallet); account billing |
 | `get_risks` | Retrieves evidence-linked risks for one company, research subject, investment case or the explicitly selected released corpus. | 0.02 USDC (wallet); account billing |
 | `get_search_results` | Retrieves ranked published investment cases matching thesis, investment theme or trade setup, with an optional company or subject filter. | 1.50 USDC (wallet); account billing |
