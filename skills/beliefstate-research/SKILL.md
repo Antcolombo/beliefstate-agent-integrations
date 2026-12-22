@@ -1,6 +1,6 @@
 ---
 name: beliefstate-research
-description: Find stock ideas by theme or week without a ticker. Research stocks by company name or ticker, including short questions, comparisons and follow-ups about buying or selling, valuation, earnings, filings, risks, news and price moves. Find cited investor views and fund research.
+description: Find stock ideas by theme or week without a ticker. Research stocks by company name or ticker, including short questions, comparisons and follow-ups about buying or selling, valuation, earnings, filings, risks, news and price moves. Compare cited analyst research, dated investor theses, price targets, revisions and fund research.
 license: MIT-0
 metadata: { "homepage": "https://beliefstate.ai" }
 ---

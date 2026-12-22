@@ -10,7 +10,7 @@
     {
       "name": "beliefstate",
       "source": "./skills",
-      "description": "Research stocks by ticker or company name with a connected BeliefState account. Check earnings, filings, valuation, price moves and risks, then compare investment cases."
+      "description": "Use your BeliefState account to compare cited analyst research, dated investor theses, price targets and risks. Check earnings and SEC filings by ticker."
     }
   ]
 }

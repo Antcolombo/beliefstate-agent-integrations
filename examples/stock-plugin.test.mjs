@@ -19,6 +19,14 @@ test("stock plugins and Gemini share one account research guide", () => {
   assert.equal(json("gemini-extension.json").mcpServers.beliefstate.httpUrl, endpoint);
 });
 
+test("each marketplace describes the plugin users install", () => {
+  for (const client of ["claude", "cursor"]) {
+    const [entry] = json(`.${client}-plugin/marketplace.json`).plugins;
+    const plugin = json(`${entry.source}/.${client}-plugin/plugin.json`);
+    assert.equal(entry.description, plugin.description);
+  }
+});
+
 test("the portable plugin imports one account connector without fixed headers", () => {
   assert.equal(json("plugin.json").name, "beliefstate");
   assert.deepEqual(json("mcp.json").mcpServers, {
