@@ -62,8 +62,10 @@ If none qualify, say so for this page only and offer the free comparison.
 
 For a track record, use `get_investor_outcomes` with the returned `person_id`
 and one scope such as `ticker`. Within each cohort, `sample_count` counts publications.
-Each publication shares its weight across eligible stocks. Keep losses, pending
-results and coverage gaps visible. Separate hypothetical outcomes from actual trades.
+`included_call_count` counts retained stock windows. Each publication shares its
+weight across eligible stocks. Unknown `history_state` cannot establish a rank.
+Keep losses, pending results and coverage gaps visible.
+Separate hypothetical outcomes from actual trades.
 
 For private credit, use `get_credit_marks` for a borrower or lender,
 `get_credit_markdowns` for markdowns, `get_credit_dispersion` for gaps across

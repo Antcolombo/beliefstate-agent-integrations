@@ -1,6 +1,6 @@
 {
   "version": "beliefstate-distribution-catalog-v1",
-  "source_commit": "3a82fb7bf3ee11d8e141ede3a04f07a67f5125ca",
+  "source_commit": "db05914aee53845d129fc4f0eafe421dfbb1752c",
   "api_contract_version": "2026-11-08",
   "mcp_server_version": "0.6.0",
   "account_tools": [

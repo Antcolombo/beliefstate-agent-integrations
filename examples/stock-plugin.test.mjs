@@ -35,6 +35,7 @@ test("the research guide distinguishes account-only inputs and uses listed tools
     assert.deepEqual(Object.keys(JSON.parse(example[1])), ["topic"], path);
     assert.match(guide, /`get_search_results` with `q`/, path);
     assert.match(guide, /`sample_count` counts publications/, path);
+    assert.match(guide, /`included_call_count` counts retained stock windows/, path);
   }
   const skill = read("skills/beliefstate-research/SKILL.md");
   const referenced = [...skill.matchAll(/`(get_\w+|search_news)`/g)].map(([, name]) => name);
