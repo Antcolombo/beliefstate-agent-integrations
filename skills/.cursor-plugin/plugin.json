@@ -1,7 +1,7 @@
 {
   "name": "beliefstate",
   "displayName": "BeliefState",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Use your BeliefState account to compare cited analyst research, dated investor theses, price targets and risks. Check earnings and SEC filings by ticker.",
   "author": {
     "name": "BeliefState LLC"
