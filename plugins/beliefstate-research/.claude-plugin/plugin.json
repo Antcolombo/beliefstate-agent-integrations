@@ -1,0 +1,18 @@
+{
+  "name": "beliefstate-research",
+  "displayName": "BeliefState Research",
+  "version": "1.0.0",
+  "description": "Compare published analyst research and investor views with sources. Check earnings, SEC filings, risks and changes in price targets.",
+  "author": {
+    "name": "BeliefState LLC",
+    "url": "https://beliefstate.ai"
+  },
+  "homepage": "https://beliefstate.ai",
+  "repository": "https://github.com/Antcolombo/beliefstate-agent-integrations",
+  "license": "MIT",
+  "icon": "./.claude-plugin/icon.png",
+  "documentationUrl": "https://docs.beliefstate.ai/guides/mcp-server",
+  "supportUrl": "https://beliefstate.ai/contact",
+  "privacyPolicyUrl": "https://beliefstate.ai/privacy",
+  "termsOfServiceUrl": "https://beliefstate.ai/terms"
+}

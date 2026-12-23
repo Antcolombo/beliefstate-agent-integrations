@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "beliefstate": {
+      "type": "http",
+      "url": "https://beliefstate.ai/mcp"
+    }
+  }
+}
