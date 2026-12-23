@@ -7,6 +7,12 @@ const read = (path) => readFileSync(new URL(path, root), "utf8");
 const json = (path) => JSON.parse(read(path));
 const endpoint = "https://beliefstate.ai/mcp";
 
+test("the README and installed research skill display the standalone disclaimer", () => {
+  for (const path of ["README.md", "skills/beliefstate-research/SKILL.md"]) {
+    assert.match(read(path), /^Not financial advice\.$/m, path);
+  }
+});
+
 test("stock plugins and Gemini share one account research guide", () => {
   const skill = read("skills/beliefstate-research/SKILL.md");
   const guide = skill.split("# Stock research with BeliefState\n\n")[1];

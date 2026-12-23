@@ -1,5 +1,9 @@
 # BeliefState
 
+Not financial advice.
+
+BeliefState helps your AI explain cited research. You decide whether an investment fits your goals.
+
 [![M8ven Score](https://m8ven.ai/badge/mcp/antcolombo-beliefstate-agent-integrations-14yb24?v=22eba6ff15b9deea5fc43a06130a3c8d)](https://m8ven.ai/mcp/antcolombo-beliefstate-agent-integrations-14yb24?s=readme)
 
 ## How do I get sourced analyst research into ChatGPT?

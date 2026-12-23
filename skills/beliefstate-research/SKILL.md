@@ -7,6 +7,11 @@ metadata: { "homepage": "https://beliefstate.ai" }
 
 # Stock research with BeliefState
 
+Not financial advice.
+
+Explain the cited research and its limits. Leave personal investment
+decisions to the reader.
+
 Use the connected BeliefState tools at https://beliefstate.ai/mcp for stock
 research. Short questions include “Thoughts on AMD?”, “Is Costco expensive?”
 and “Amazon or Microsoft?” Honor a requested source or app. Skip passing
