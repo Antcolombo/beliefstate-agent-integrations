@@ -25,6 +25,28 @@ test("stock plugins and Gemini share one account research guide", () => {
   assert.equal(json("gemini-extension.json").mcpServers.beliefstate.httpUrl, endpoint);
 });
 
+test("the research guide distinguishes account-only inputs and uses listed tools", () => {
+  const { account_tools, wallet_tools } = json("catalog.json");
+  for (const path of ["README.md", "skills/beliefstate-research/SKILL.md"]) {
+    const guide = read(path).replace(/\s+/g, " ");
+    assert.match(guide, /account MCP[^.]*`get_brief`[^.]*`topic`/i, path);
+    const example = guide.match(/`(\{"topic":[^}]+\})`/);
+    assert.ok(example, path);
+    assert.deepEqual(Object.keys(JSON.parse(example[1])), ["topic"], path);
+    assert.match(guide, /`get_search_results` with `q`/, path);
+    assert.match(guide, /`sample_count` counts publications/, path);
+    assert.match(guide, /`included_call_count` counts retained stock windows/, path);
+  }
+  const skill = read("skills/beliefstate-research/SKILL.md");
+  const referenced = [...skill.matchAll(/`(get_\w+|search_news)`/g)].map(([, name]) => name);
+  for (const name of referenced) assert.ok(account_tools.includes(name), name);
+  for (const name of ["get_credit_marks", "get_credit_markdowns", "get_credit_dispersion", "get_lender_credibility"]) {
+    assert.ok(referenced.includes(name), name);
+    assert.ok(wallet_tools.includes(name), name);
+  }
+  assert.ok(!wallet_tools.includes("search_news"));
+});
+
 test("each marketplace describes the plugin users install", () => {
   for (const client of ["claude", "cursor"]) {
     const [entry] = json(`.${client}-plugin/marketplace.json`).plugins;

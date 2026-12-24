@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "beliefstate",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Research stocks by ticker or company name. Check earnings, filings, valuation, price moves and risks, then compare cited investment cases.",
   "author": {
     "name": "BeliefState LLC"

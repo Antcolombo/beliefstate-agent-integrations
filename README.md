@@ -42,7 +42,9 @@ Both research endpoints use **Streamable HTTP**. No local server or BeliefState 
 | Account MCP | `https://beliefstate.ai/mcp`             | OAuth for admitted clients, or `Authorization: Bearer` with your BeliefState API key. Research uses your account allowance or prepaid credits. |
 | Wallet MCP  | `https://beliefstate.ai/v1/research/mcp` | An x402-capable client pays in USDC on Base (`eip155:8453`). No BeliefState account, API key or subscription is required.                      |
 
-Account pay-as-you-go access is **$20 for 1,000 standard research requests** ($0.02 per successful request with nonexpiring prepaid credit). One AI question can make several requests. Subscription allowances and existing grants have their own terms; check [current account pricing](https://beliefstate.ai/pricing). Connecting a client or creating a key does not add research credit.
+Eligible new personal accounts receive five standard research credits. Check your balance for free with `get_account_status`. Connecting another client or creating a key adds no credits.
+
+Account pay-as-you-go access is **$20 for 1,000 standard research requests** ($0.02 per billable request with nonexpiring prepaid credit). One AI question can make several requests. Check [current account pricing](https://beliefstate.ai/pricing) for subscription allowances and grants.
 
 <!-- BEGIN CATALOG PRICING -->
 Wallet pricing is separate: **22 data tools cost 0.02 USDC each**, `get_comparison` costs **0.50 USDC**, and `get_search_results` costs **1.50 USDC** per call. Inspect the [live catalog and exact quotes](https://beliefstate.ai/v1/research) before authorizing payment. Account research uses the separate account prices above.
@@ -52,7 +54,11 @@ Wallet pricing is separate: **22 data tools cost 0.02 USDC each**, `get_comparis
 
 ## Find stock ideas
 
-[Compare three past stock ideas](https://beliefstate.ai/guides/ai-investing#first-research) with company reports for free. To find ideas by theme, ask “What stock ideas are tied to AI spending?” For [this week’s ideas](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas), confirm the cost before using your plan allowance or credits.
+[Compare three past stock ideas](https://beliefstate.ai/guides/ai-investing#first-research) with company reports for free. For new research, agree on a budget before the first call.
+
+- **One bullish idea.** On account MCP, check whether `get_brief` lists `topic`. If so, pass only `{"topic":"cybersecurity"}` to look for a cited bullish case published in the past 30 days. One qualifying case uses one request. An empty result costs nothing. Stop after that call if you approved only one request. REST and wallet briefs do not accept `topic`.
+- **A broader search.** Ask “What stock ideas are tied to AI spending?” Use `get_search_results` with `q` set to `AI spending`. Use this tool for bearish or historical searches too. Check the wallet price before signing.
+- **[This week’s ideas](https://beliefstate.ai/guides/ai-investing#weekly-stock-ideas).** Use `get_changes` with `corpus=released`, `domain=author_view` and `event_kind=case_recorded`. Set `changed_since` to Monday at 00:00 UTC. For ideas published this week, also set `published_from` to that time when supported. Always check publication dates because older views can enter the journal this week.
 
 ## Ask stock questions in your AI
 
@@ -177,6 +183,8 @@ These steps follow the current [VS Code setup guide](https://code.visualstudio.c
 
 For dated analyst research, start with `get_brief` or `get_cases`. The free account tool `get_company_snapshot` shows available financial data, primary disclosures and coverage. Show the cost before opening a related case. Use a live market data source for live quotes.
 
+For companies with multiple listings, use `get_companies` and confirm the exchange. Pass the returned selector, such as `XHKG:9988`, to `get_company_snapshot`. Check the currency, price date and research coverage for that listing. An external reading link alone does not establish investor coverage.
+
 <!-- BEGIN TOOL CATALOG -->
 The account endpoint exposes **30 tools**. Wallet MCP exposes **27 tools**: 24 paid research tools and 3 free discovery tools. Call `tools/list` on the connected MCP endpoint for its current names, descriptions and schemas. The [wallet HTTP catalog](https://beliefstate.ai/v1/research) shows the current purchase contracts and prices.
 
@@ -197,7 +205,7 @@ The account transport can advertise research context, model and conversation fie
 | `get_company_snapshot` | Use this when researching a stock, comparing investments or checking earnings, margins, risks or valuation. | Free; account only |
 | `get_comparison` | Retrieves a cited engine comparison of two distinct investment cases using their returned belief_id and compare_to_belief_id. | 0.50 USDC (wallet); account billing |
 | `get_context_assessment` | Retrieves a dated engine context assessment by its returned assessment identifier, including permitted supporting evidence and coverage limitations. | 0.02 USDC (wallet); account billing |
-| `get_credit_dispersion` | Ranks shared borrowers by the spread in fair-value-to-cost ratios across covered public and non-traded BDCs. | 0.02 USDC (wallet); account billing |
+| `get_credit_dispersion` | Ranks verified private borrowers by the gap between BDCs’ fair-value-to-cost ratios. | 0.02 USDC (wallet); account billing |
 | `get_credit_markdowns` | Ranks public and non-traded BDC holdings by largest dollar markdown, lowest fair-value-to-cost ratio, largest quarter-over-quarter markdown, or highest PIK exposure. | 0.02 USDC (wallet); account billing |
 | `get_credit_marks` | Retrieves quarterly marks from public and non-traded BDCs' SEC Form 10-Q/10-K Schedules of Investments by borrower or lender over up to 16 quarters. | 0.02 USDC (wallet); account billing |
 | `get_economic_calendar` | Retrieves retained US economic events in one ticker research scope. | 0.02 USDC (wallet); account billing |
@@ -220,7 +228,11 @@ The account transport can advertise research context, model and conversation fie
 `get_visual` lists visuals or opens one returned identifier. `get_case` includes optional relationship paths and hypothetical scenarios. `get_brief` accepts an explicit market-refresh selector. Segment, KPI and guidance coverage is bounded to admitted disclosures; absent history stays explicit.
 <!-- END TOOL CATALOG -->
 
-Use source dates, citations and coverage warnings from the returned records. Publication-based outcomes are not verified brokerage executions; missing coverage remains unknown.
+Use source dates, citations and coverage warnings from the returned records. Missing coverage remains unknown.
+
+For [investor outcomes](https://docs.beliefstate.ai/tools/get-investor-outcomes), pass a returned `person_id` and one scope such as `ticker`. Within each cohort, `sample_count` counts publications and `included_call_count` counts retained stock windows. A publication covering three eligible stocks carries the same weight as one covering a single stock. Report losses, pending outcomes and history gaps. These hypothetical returns do not verify brokerage activity.
+
+For [private credit spreads](https://docs.beliefstate.ai/tools/get-credit-dispersion), compare verified private borrowers using each lender’s reported USD cost and fair value for the same period. Lenders may hold different loans. Check the instruments and cite the SEC filings. Form N-PORT principal cannot establish amortized cost.
 
 ## Run a wallet-funded thesis audit
 

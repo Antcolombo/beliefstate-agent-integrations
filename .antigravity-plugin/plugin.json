@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "beliefstate",
   "displayName": "BeliefState",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Research stocks by name or ticker. Compare earnings and filings, check risks and find cited investor views.",
   "author": {
     "name": "BeliefState LLC",

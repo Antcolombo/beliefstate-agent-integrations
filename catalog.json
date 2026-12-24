@@ -1,6 +1,6 @@
 {
   "version": "beliefstate-distribution-catalog-v1",
-  "source_commit": "9b240c2422dd17683a24999fbc5d8e13e3ea62c8",
+  "source_commit": "8ce579aed0daea00750eb4b5263b1c228149b4d0",
   "api_contract_version": "2026-11-08",
   "mcp_server_version": "0.6.0",
   "account_tools": [
@@ -96,19 +96,19 @@
   ],
   "schema_hashes": {
     "get_account_status": "323adfcd8219af8c8632e7b9d19ab492a11beb99ade16b1b5ee95cf96b94d183",
-    "get_brief": "5d0ef3c17aabbb37ed7260425b218452ce0984aa29cadfffe581668d515cf0b8",
+    "get_brief": "d9ad2c358df7480c7034bb35cd9505fcbcbf1654216d989974a006771066fe6f",
     "get_case": "590184653a7a6f8ed06c4c6f4a44350d0bff1fb8a75e1294e16bf430a34ebadd",
     "get_cases": "8cb17d740952449d473c7671a048b505261c9786e57c8eaa0480724213de70bc",
     "get_catalysts": "8c43ac7e0e265834e14cb6a26aa4da256c0202543cd00e964ea8d0ccbf58ec1d",
     "get_changes": "412fab9f287eed28baba22759b3fdffbef5e4475f55baab3b447ba49e618062e",
-    "get_companies": "1ca0d9e9c31ee58c57c0573868966c6351f3886ff6d4f533c17f35c499454dbe",
+    "get_companies": "4c06193bb83aaaf062f60191de84bf0b201afbc1f3aefa14464c26d4e33e93ce",
     "get_company_facts": "4062b0e943a8e4b3333fd989face682b465a93861c0454bf76e9b0ed594597de",
-    "get_company_snapshot": "d3537d755d8f53803d6e6eb2656ab7275676c43703b744ab51050e88701ed089",
+    "get_company_snapshot": "812bbf79e819831d5b5cbe112445f6d71e3bbda844dd23d994ad5b827d209cec",
     "get_comparison": "8c7ffea2a7f1d4995719697d50f2cf9593976e0f6dbd1f6b5613e041660a8824",
     "get_context_assessment": "be440673b023cbd856aec720881b4b6babede29f94af4d4de43932394d06d71c",
-    "get_credit_dispersion": "78a8427e65bea27ddd8f242a74291c9b950da9647ad40bba4e54bc9ec828a57b",
-    "get_credit_markdowns": "60384890898504c5b1659972eb139ec42307d929a382326d7b1ffff34497e80d",
-    "get_credit_marks": "a6abd8b803e38d1cbd3047733c93be87798c98589a2c8a43bf4444593bfdb99a",
+    "get_credit_dispersion": "05e54877113970ea1a64d9efcda995e277199d879154bf7c2d8106dde1d09e12",
+    "get_credit_markdowns": "f1f661dcfa07d66f8ea3720815bc2c688e045a837cd6b7334800fb18e39f834b",
+    "get_credit_marks": "a72083314276baf4aeca9d6287a7035118ee0871d2f4edeb9f2bbf6999e807de",
     "get_economic_calendar": "62461dcffd4b66cb3f1c70c2051a730b353dc35b49de666c361d27181245dcc1",
     "get_insider_trades": "e193f434e1584ba23c906aa7baeb36e0244f4ed319849766f559772f9b8ce0ee",
     "get_institutional_holdings": "a6f271516b0187d066117d9ff0f3a41cb660333c2ed0b8c06bb33bbca20f5ecc",
@@ -122,7 +122,7 @@
     "get_search_results": "3fb5daefa0baa279568b76ffd48e69c73f07272b5dba949fb1465c97f0473480",
     "get_short_activity": "bb373eb84ca1134b58b3fb9e022191df63d294c0bd0f15caed1b51374b631403",
     "get_subjects": "d7131be5f8ee972fba5f4026d6b7162521f7ac46adbf5755b5379c7c643e3b4e",
-    "get_tickers": "8f0ce094891cfe91304799d656b333b9e665977f5d6daa1e164a0a3052fac3f7",
+    "get_tickers": "8f6e36170bc5809b837eb747d1f58d9b69fdb59065c96f704f61803a0d53ef04",
     "get_visual": "d24b92a3a800f95ca3d7b3e3364ef15738722b2326485e672dbc2b84992bdd82",
     "search_news": "600cd7e60f9aa4dd59c1c8cdc4b53120eb4dc114836ccb4e48ed132e71bbcee6"
   }
