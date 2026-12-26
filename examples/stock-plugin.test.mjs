@@ -47,6 +47,25 @@ test("the research guide distinguishes account-only inputs and uses listed tools
   assert.ok(!wallet_tools.includes("search_news"));
 });
 
+test("Claude and the shared skill preserve risk checks and publication units", () => {
+  const { account_tools } = json("catalog.json");
+  for (const path of [
+    "plugins/beliefstate-research/skills/research-financial-markets/SKILL.md",
+    "skills/beliefstate-research/SKILL.md",
+  ]) {
+    const text = read(path);
+    for (const field of [
+      "risk_context.checks", "usable_as_current", "checking_source",
+      "earlier_same_author_case", "revision_only=true", "sample_count",
+      "included_call_count", "history_state", "get_credit_dispersion",
+    ]) assert.ok(text.includes(field), path + " missing " + field);
+    assert.match(text, /`get_changes`\s+with the requested ticker/, path);
+    for (const [, tool] of text.matchAll(/`(get_\w+|search_news)`/g)) {
+      assert.ok(account_tools.includes(tool), tool);
+    }
+  }
+});
+
 test("each marketplace describes the plugin users install", () => {
   for (const client of ["claude", "cursor"]) {
     const [entry] = json(`.${client}-plugin/marketplace.json`).plugins;
