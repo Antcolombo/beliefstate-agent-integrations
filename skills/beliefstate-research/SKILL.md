@@ -67,6 +67,15 @@ Check publication dates. Include only stocks identified in source titles or
 summaries. Cite the sources, flag partial results and stop after one page.
 If none qualify, say so for this page only and offer the free comparison.
 
+For a stock overview, inspect `risk_context.checks`. Separate the cited
+condition from the later `checking_source` and `last_checked_at`. Report an
+unknown status if citations are missing, `statement.truncated` is true or
+`usable_as_current` is false. Compare `earlier_same_author_case` with the
+current case. To verify a revision with spending approval, call `get_changes`
+with the requested ticker, `domain=author_view`, `revision_only=true` and the
+original `as_of` cutoff. Distinguish quoted views from the author’s own
+position. Compare targets for the same author, security and horizon.
+
 For a track record, use `get_investor_outcomes` with the returned `person_id`
 and one scope such as `ticker`. Within each cohort, `sample_count` counts publications.
 `included_call_count` counts retained stock windows. Each publication shares its
