@@ -56,9 +56,13 @@ test("Claude and the shared skill preserve risk checks and publication units", (
     const text = read(path);
     for (const field of [
       "risk_context.checks", "usable_as_current", "checking_source",
+      "risk_context.watch_item", "condition_state.invalidations",
+      "condition_state.watch_items", "review_method", "issuer_and_author_evidence",
       "earlier_same_author_case", "revision_only=true", "sample_count",
       "included_call_count", "history_state", "get_credit_dispersion",
     ]) assert.ok(text.includes(field), path + " missing " + field);
+    assert.match(text, /watch_item` as a question to investigate/, path);
+    assert.match(text, /method alone leaves the result unknown/, path);
     assert.match(text, /`get_changes`\s+with the requested ticker/, path);
     for (const [, tool] of text.matchAll(/`(get_\w+|search_news)`/g)) {
       assert.ok(account_tools.includes(tool), tool);
