@@ -1,7 +1,7 @@
 {
   "name": "beliefstate-research",
   "displayName": "BeliefState Research",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Compare published analyst research and investor views with sources. Check earnings, SEC filings, risks and changes in price targets.",
   "author": {
     "name": "BeliefState LLC",

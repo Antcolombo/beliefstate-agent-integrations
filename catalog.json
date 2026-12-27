@@ -1,6 +1,6 @@
 {
   "version": "beliefstate-distribution-catalog-v1",
-  "source_commit": "d264a5c52362f0205d16fee42cf29bee06199790",
+  "source_commit": "b856673665b1c2035c7dbe0320d665d6343d22e6",
   "api_contract_version": "2026-11-08",
   "mcp_server_version": "0.6.0",
   "account_tools": [
@@ -96,7 +96,7 @@
   ],
   "schema_hashes": {
     "get_account_status": "323adfcd8219af8c8632e7b9d19ab492a11beb99ade16b1b5ee95cf96b94d183",
-    "get_brief": "e450a8acc860beb28bc213b990c01cd98341190f6738f7f07b7b9a8a8027177b",
+    "get_brief": "be1711ce25091a0aa54293aec2f51320b93125ff1316cf2ab5fb64b6f3abf008",
     "get_case": "590184653a7a6f8ed06c4c6f4a44350d0bff1fb8a75e1294e16bf430a34ebadd",
     "get_cases": "8ebb0fb525ae718f579e32111b3cfc19965dc486226fb3c0f51ce76354e8bed4",
     "get_catalysts": "8c43ac7e0e265834e14cb6a26aa4da256c0202543cd00e964ea8d0ccbf58ec1d",
