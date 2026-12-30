@@ -70,6 +70,31 @@ test("Claude and the shared skill preserve risk checks and publication units", (
   }
 });
 
+test("the Claude directory bundle keeps its install identity and BeliefState branding", () => {
+  const path = "plugins/beliefstate-research";
+  const plugin = json(`${path}/.claude-plugin/plugin.json`);
+  assert.equal(plugin.name, "beliefstate-research");
+  assert.equal(plugin.displayName, "BeliefState");
+  assert.equal(plugin.author.name, "BeliefState LLC");
+  assert.equal(plugin.description, "Analyst research with sources");
+  assert.ok(plugin.keywords.includes("analyst research"));
+  assert.deepEqual(json(`${path}/.mcp.json`).mcpServers, {
+    beliefstate: { type: "http", url: endpoint },
+  });
+  const icon = readFileSync(new URL(`${path}/${plugin.icon}`, root));
+  assert.deepEqual(icon, readFileSync(new URL("skills/assets/icon.png", root)));
+  const readme = read(`${path}/README.md`);
+  assert.ok(readme.startsWith(`# ${plugin.displayName}\n`));
+  assert.ok(readme.includes("BeliefState first recorded both posts on September 4."));
+  assert.ok(readme.includes("Investor research requires your permission to use a credit."));
+  assert.match(readme, /^Not financial advice\.$/m);
+  assert.deepEqual([...readme.matchAll(/^- “(.+)”$/gm)].map(([, prompt]) => prompt), [
+    "Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.",
+    "Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?",
+    "What does this ETF hold, and where is its exposure concentrated? Cite the holdings date.",
+  ]);
+});
+
 test("each marketplace describes the plugin users install", () => {
   for (const client of ["claude", "cursor"]) {
     const [entry] = json(`.${client}-plugin/marketplace.json`).plugins;

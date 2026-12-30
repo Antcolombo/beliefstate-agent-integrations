@@ -1,25 +1,28 @@
-# BeliefState Research
+# BeliefState
 
-Compare published analyst research and investor views with sources. See who
-published a stock thesis, when it appeared, what changed and which risks the
-author identified. Check reported results and filings alongside those views.
-Coverage varies by company and source.
+Compare published analyst research and investor views with sources.
+
+See who published a stock thesis, when it appeared and what changed. Check the reasoning behind a price target, the catalysts an author expects and the risks that could change their view. Coverage varies by company and source. Access to full broker reports depends on the publisher.
+
+For example, Nicholas Mugalli’s September 1, 2026 Broadcom preview gave no price target. His September 3 follow-up introduced a $600 target. BeliefState first recorded both posts on September 4. The saved records show no deadline for the target.
+
+Find stock ideas by theme, compare companies or check an ETF’s holdings. Review earnings, filings, guidance and financial results. Look up returns against SPY, insider trades, institutional holdings, options activity and short interest. Keep private portfolio details out of research requests.
+
+A BeliefState account is required. You can check company snapshots and SEC filing links. Investor research requires your permission to use a credit. BeliefState does not place trades.
 
 Not financial advice.
 
 ## Get started
 
 Add the plugin and sign in to your BeliefState account when Claude asks.
-Start with a free company snapshot or SEC filing links. For published investor
-research, check the cost and approve the use of your allowance or credits
-before Claude runs the request. BeliefState does not place trades.
+Start with a free company snapshot or SEC filing links. Check the cost before
+you approve the use of your allowance or credits.
 
 ## Try these questions
 
-- “Use a free snapshot to compare NVIDIA’s latest reported revenue with the previous year. Cite the reporting period.”
-- “Find Tesla’s two most recent SEC filings. Show the dates and links. Use free tools only.”
 - “Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.”
 - “Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?”
+- “What does this ETF hold, and where is its exposure concentrated? Cite the holdings date.”
 
 ## How it works
 
@@ -35,7 +38,7 @@ If research access is unavailable, check your remaining allowance or ask for a
 free snapshot. A missing target or filing may reflect a gap in coverage.
 
 [Setup guide](https://docs.beliefstate.ai/guides/mcp-server) ·
-[Support](mailto:support@beliefstate.ai) ·
+[Support](https://beliefstate.ai/contact) ·
 [Privacy](https://beliefstate.ai/privacy) ·
 [Terms](https://beliefstate.ai/terms)
 
