@@ -2,17 +2,42 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "beliefstate",
   "displayName": "BeliefState",
-  "version": "1.0.5",
-  "description": "Research stocks by name or ticker. Compare earnings and filings, check risks and find cited investor views.",
+  "version": "1.0.7",
+  "description": "Analyst research with sources",
   "author": {
     "name": "BeliefState LLC",
     "url": "https://beliefstate.ai"
   },
-  "homepage": "https://beliefstate.ai/connect",
-  "logo": "skills/assets/icon.png",
+  "homepage": "https://beliefstate.ai",
+  "logo": "assets/icon.png",
   "skills": "./skills/beliefstate-research",
   "suggestedPrompts": [
-    "How did Amazon’s operating margin change last quarter?",
-    "What do the latest Netflix filings show?"
+    "Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.",
+    "Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?",
+    "What does this ETF hold, and where is its exposure concentrated? Cite the holdings date."
+  ],
+  "repository": "https://github.com/Antcolombo/beliefstate-agent-integrations",
+  "license": "MIT",
+  "keywords": [
+    "analyst research",
+    "price targets",
+    "investment thesis",
+    "stock research",
+    "investment research",
+    "equity research",
+    "ETF research",
+    "earnings",
+    "SEC filings",
+    "company fundamentals",
+    "macroeconomic research",
+    "portfolio exposure",
+    "investor theses",
+    "investment ideas",
+    "investment catalysts",
+    "thesis revisions",
+    "ETF holdings",
+    "management guidance",
+    "insider transactions",
+    "short interest"
   ]
 }

@@ -1,8 +1,26 @@
 # BeliefState
 
+<img src="assets/icon.png" width="80" height="80" alt="BeliefState" />
+
+**Analyst research with sources**
+
+Compare published analyst research and investor views with sources.
+
+See who published a stock thesis, when it appeared and what changed. Check the reasoning behind a price target, the catalysts an author expects and the risks that could change their view. Coverage varies by company and source. Access to full broker reports depends on the publisher.
+
+For example, Nicholas Mugalli’s September 1, 2026 Broadcom preview gave no price target. His September 3 follow-up introduced a $600 target. BeliefState first recorded both posts on September 4. The saved records show no deadline for the target.
+
+Find stock ideas by theme, compare companies or check an ETF’s holdings. Review earnings, filings, guidance and financial results. Look up returns against SPY, insider trades, institutional holdings, options activity and short interest. Keep private portfolio details out of research requests.
+
+A BeliefState account is required. You can check company snapshots and SEC filing links. Investor research requires your permission to use a credit. BeliefState does not place trades.
+
 Not financial advice.
 
-BeliefState helps your AI explain cited research. You decide whether an investment fits your goals.
+## Try these questions
+
+- “Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.”
+- “Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?”
+- “What does this ETF hold, and where is its exposure concentrated? Cite the holdings date.”
 
 [![M8ven Score](https://m8ven.ai/badge/mcp/antcolombo-beliefstate-agent-integrations-14yb24?v=22eba6ff15b9deea5fc43a06130a3c8d)](https://m8ven.ai/mcp/antcolombo-beliefstate-agent-integrations-14yb24?s=readme)
 
@@ -114,6 +132,10 @@ If your client already has the BeliefState tools, skip to step 2. This also work
 
 3. Start a fresh chat and ask about a stock by name or ticker.
 
+### OpenClaw and Hermes
+
+Connect the [BeliefState account server](https://docs.beliefstate.ai/guides/mcp-server) in your client. If your client loads Agent Skills, add the [research guide](skills/beliefstate-research/SKILL.md). OpenClaw users can also [install it from ClawHub](https://clawhub.ai/antcolombo/skills/beliefstate-research). Ask for the latest SEC filing links for a company to check the connection for free.
+
 ### Google Antigravity
 
 Install the stock research skill and account MCP server from GitHub in Antigravity CLI.
@@ -126,7 +148,7 @@ Google moved individual Gemini CLI users to Antigravity. Its announcement lists 
 
 ### Gemini CLI
 
-If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. A clean install of [release 1.2.5](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.5) passed these checks. Account authentication and a completed stock call still need verification in your tenant.
+If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. The [1.2.7 release](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.7) includes the research guide and connector settings. Account authentication and a completed stock call still need verification in your tenant.
 
 ### Muse by Meta
 
@@ -140,7 +162,7 @@ Connect the free SEC filings tool to your personal Muse account. This setup work
 
 In **Plugins → Add custom → Import plugin from GitHub**, paste [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations). Check that the import lists the `beliefstate-research` skill and the `beliefstate` connector. Connect the server with your BeliefState account. If your workspace requires a separate connector, add `https://beliefstate.ai/mcp` under **Add custom → Add MCP connector → Remote**, choose **API Key** under **Advanced**, and enter your BeliefState key there. Ask about a stock and check for a completed `get_company_snapshot` call. [Perplexity’s plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
 
-To upload a file instead, download the [stock research plugin ZIP](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/download/agent-plugin-v1.0.4/beliefstate-agent-plugin-1.0.4.zip) and choose **Add custom → Upload plugin or skill**. It contains one skill and one connector. You still need to connect your account.
+To upload a file instead, download the [stock research plugin ZIP](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/download/agent-plugin-v1.0.6/beliefstate-agent-plugin-1.0.6.zip) and choose **Add custom → Upload plugin or skill**. It contains one skill and one connector. You still need to connect your account.
 
 ### Cursor and Grok Build
 
@@ -165,7 +187,8 @@ Use a current VS Code installation with AI features enabled and a Copilot agent 
       "type": "http",
       "url": "https://beliefstate.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}"
+        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}",
+        "X-BeliefState-Client": "GitHub Copilot"
       }
     }
   }
@@ -194,7 +217,7 @@ The account transport can advertise research context, model and conversation fie
 
 | Tool | What it does | Access |
 | --- | --- | --- |
-| `get_account_status` | Check how many standard research requests the connected account has left, including signup or purchased requests and subscription allowance. | Free; account only |
+| `get_account_status` | Check how many standard research pages the connected account has left, including signup or purchased credits and subscription allowance. | Free; account only |
 | `get_brief` | Retrieves cited investor views, risks, catalysts and market context for a company, ETF or research subject. | 0.02 USDC (wallet); account billing |
 | `get_case` | Retrieves one complete investment case by returned belief_id: investor, reasoning, evidence, risks, catalysts, conditions, revisions, outcomes, provenance and coverage gaps. | 0.02 USDC (wallet); account billing |
 | `get_cases` | Retrieves dated investment cases for one company or research subject, with optional investor, direction and time filters. | 0.02 USDC (wallet); account billing |
