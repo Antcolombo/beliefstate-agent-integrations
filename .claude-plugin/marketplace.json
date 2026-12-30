@@ -4,13 +4,13 @@
     "name": "BeliefState LLC"
   },
   "metadata": {
-    "description": "Stock research tools and skills from BeliefState LLC."
+    "description": "Analyst research with sources"
   },
   "plugins": [
     {
       "name": "beliefstate",
       "source": "./skills",
-      "description": "Use your BeliefState account to compare cited analyst research, dated investor theses, price targets and risks. Check earnings and SEC filings by ticker."
+      "description": "Analyst research with sources"
     }
   ]
 }

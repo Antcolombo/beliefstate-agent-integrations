@@ -15,10 +15,13 @@ test("the README and installed research skill display the standalone disclaimer"
 
 test("stock plugins and Gemini share one account research guide", () => {
   const skill = read("skills/beliefstate-research/SKILL.md");
-  const guide = skill.split("# Stock research with BeliefState\n\n")[1];
-  assert.ok(guide);
-  assert.equal(read("GEMINI.md"), `# BeliefState\n\n${guide}`);
-  for (const tool of ["get_companies", "get_company_snapshot", "get_news", "search_news"]) {
+  const guide = skill.replace(/^---\n[\s\S]*?\n---\n\n/, "");
+  assert.ok(guide.startsWith("# BeliefState\n\n"));
+  assert.equal(read("GEMINI.md"), guide);
+  const { account_tools } = json("catalog.json");
+  assert.equal(account_tools.length, 30);
+  assert.equal(new Set(account_tools).size, account_tools.length);
+  for (const tool of account_tools) {
     assert.ok(guide.includes(`\`${tool}\``), tool);
   }
   assert.match(guide, /wait for authorization before using allowance or\s+credits/);
@@ -97,10 +100,77 @@ test("the Claude directory bundle keeps its install identity and BeliefState bra
 
 test("each marketplace describes the plugin users install", () => {
   for (const client of ["claude", "cursor"]) {
-    const [entry] = json(`.${client}-plugin/marketplace.json`).plugins;
+    const { owner, metadata, plugins: [entry] } = json(`.${client}-plugin/marketplace.json`);
     const plugin = json(`${entry.source}/.${client}-plugin/plugin.json`);
+    assert.equal(entry.name, plugin.name);
+    assert.equal(owner.name, plugin.author.name);
+    assert.equal(metadata.description, plugin.description);
     assert.equal(entry.description, plugin.description);
   }
+});
+
+test("client manifests, icons and overviews match the BeliefState listing", () => {
+  const portable = json("plugin.json");
+  const ui = portable.extensions["com.openai"].interface;
+  const directory = json("plugins/beliefstate-research/.claude-plugin/plugin.json");
+  const claude = json("skills/.claude-plugin/plugin.json");
+  const cursor = json("skills/.cursor-plugin/plugin.json");
+  const copilot = json("skills/.plugin/plugin.json");
+  const agy = json(".antigravity-plugin/plugin.json");
+  const gemini = json("gemini-extension.json");
+  assert.equal(gemini.name, "beliefstate-agent-integrations");
+  assert.equal(gemini.description, ui.shortDescription);
+  for (const plugin of [portable, claude, cursor, copilot, agy]) {
+    assert.equal(plugin.name, "beliefstate");
+    assert.equal(plugin.author.name, ui.developerName);
+    assert.equal(plugin.description, ui.shortDescription);
+    assert.deepEqual(plugin.keywords, directory.keywords);
+  }
+  for (const plugin of [directory, claude, cursor, agy]) {
+    assert.equal(plugin.displayName, ui.displayName);
+  }
+  assert.equal(ui.shortDescription, directory.description);
+  assert.equal(ui.developerName, directory.author.name);
+  assert.equal(cursor.publisher, ui.developerName);
+  const registry = json("server.json");
+  const { info } = json("postman/beliefstate.postman_collection.json");
+  assert.equal(registry.description, ui.shortDescription);
+  assert.equal(registry.title, ui.displayName);
+  assert.equal(info.name, ui.displayName);
+  assert.ok(info.description.includes(registry.icons[0].src));
+  assert.ok(info.description.includes(ui.longDescription));
+  for (const prompt of ui.defaultPrompt) assert.ok(info.description.includes(prompt));
+  const icon = readFileSync(new URL("skills/assets/icon.png", root));
+  for (const image of [
+    ui.logo, ui.logoDark, ui.composerIcon, ui.composerIconDark,
+    agy.logo, `skills/${claude.icon}`, `skills/${cursor.logo}`,
+  ]) assert.deepEqual(readFileSync(new URL(image, root)), icon, image);
+  assert.deepEqual(agy.suggestedPrompts, ui.defaultPrompt);
+  assert.equal(ui.defaultPrompt.length, 3);
+  for (const path of ["README.md", "GEMINI.md", "plugins/beliefstate-research/README.md"]) {
+    const text = read(path);
+    assert.ok(text.startsWith(`# ${ui.displayName}\n`), path);
+    assert.ok(text.includes(ui.longDescription), path);
+    for (const prompt of ui.defaultPrompt) assert.ok(text.includes(prompt), path);
+  }
+});
+
+test("direct installs retain their separate account credential sources", () => {
+  const claude = json("skills/.claude-plugin/plugin.json");
+  const copilot = json("skills/.plugin/plugin.json");
+  assert.equal(claude.userConfig.api_key.sensitive, true);
+  assert.equal(claude.userConfig.api_key.required, true);
+  for (const [plugin, authorization] of [
+    [claude, "Bearer ${user_config.api_key}"],
+    [copilot, "Bearer ${BELIEFSTATE_API_KEY}"],
+  ]) {
+    assert.deepEqual(plugin.mcpServers, {
+      beliefstate: { type: "http", url: endpoint, headers: { Authorization: authorization } },
+    });
+  }
+  const { beliefstate } = json("mcp_config.json").mcpServers;
+  assert.equal(beliefstate.serverUrl, endpoint);
+  assert.equal(beliefstate.headers.Authorization, "Bearer ${BELIEFSTATE_API_KEY}");
 });
 
 test("the portable plugin imports one account connector without fixed headers", () => {

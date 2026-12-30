@@ -1,12 +1,66 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "beliefstate",
-  "version": "1.0.4",
-  "description": "Research stocks by ticker or company name. Check earnings, filings, valuation, price moves and risks, then compare cited investment cases.",
+  "version": "1.0.5",
+  "description": "Analyst research with sources",
   "author": {
-    "name": "BeliefState LLC"
+    "name": "BeliefState LLC",
+    "url": "https://beliefstate.ai"
   },
-  "homepage": "https://beliefstate.ai/connect",
+  "homepage": "https://beliefstate.ai",
   "repository": "https://github.com/Antcolombo/beliefstate-agent-integrations",
-  "license": "MIT"
+  "license": "MIT",
+  "keywords": [
+    "analyst research",
+    "price targets",
+    "investment thesis",
+    "stock research",
+    "investment research",
+    "equity research",
+    "ETF research",
+    "earnings",
+    "SEC filings",
+    "company fundamentals",
+    "macroeconomic research",
+    "portfolio exposure",
+    "investor theses",
+    "investment ideas",
+    "investment catalysts",
+    "thesis revisions",
+    "ETF holdings",
+    "management guidance",
+    "insider transactions",
+    "short interest"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "BeliefState",
+        "shortDescription": "Analyst research with sources",
+        "longDescription": "Compare published analyst research and investor views with sources.\n\nSee who published a stock thesis, when it appeared and what changed. Check the reasoning behind a price target, the catalysts an author expects and the risks that could change their view. Coverage varies by company and source. Access to full broker reports depends on the publisher.\n\nFor example, Nicholas Mugalli’s September 1, 2026 Broadcom preview gave no price target. His September 3 follow-up introduced a $600 target. BeliefState first recorded both posts on September 4. The saved records show no deadline for the target.\n\nFind stock ideas by theme, compare companies or check an ETF’s holdings. Review earnings, filings, guidance and financial results. Look up returns against SPY, insider trades, institutional holdings, options activity and short interest. Keep private portfolio details out of research requests.\n\nA BeliefState account is required. You can check company snapshots and SEC filing links. Investor research requires your permission to use a credit. BeliefState does not place trades.",
+        "developerName": "BeliefState LLC",
+        "category": "Finance",
+        "capabilities": [
+          "Trace analyst research and investor theses to dated sources, price targets, revisions, risks and catalysts",
+          "Research stocks and companies with cited snapshots, filings, earnings and reported figures",
+          "Examine ETF holdings, peer metrics and portfolio exposures using available public evidence",
+          "Find and compare published investment views by company, sector, theme or trade setup",
+          "Look up supported returns, ownership, options, short activity and ticker-scoped economic data"
+        ],
+        "websiteURL": "https://beliefstate.ai",
+        "supportURL": "https://beliefstate.ai/contact",
+        "privacyPolicyURL": "https://beliefstate.ai/privacy",
+        "termsOfServiceURL": "https://beliefstate.ai/terms",
+        "defaultPrompt": [
+          "Use one credit to find analyst research on NVIDIA. Cite the author, date, risks and any stated price target.",
+          "Use one credit to find a stock tied to AI spending. Who’s bullish, what could go wrong, and where’s the source?",
+          "What does this ETF hold, and where is its exposure concentrated? Cite the holdings date."
+        ],
+        "composerIcon": "./assets/icon.png",
+        "composerIconDark": "./assets/icon.png",
+        "logo": "./assets/icon.png",
+        "logoDark": "./assets/icon.png"
+      }
+    }
+  }
 }

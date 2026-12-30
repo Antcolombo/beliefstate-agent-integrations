@@ -76,7 +76,10 @@ for (const [marker, body] of [
 }
 writeFileSync("README.md", readme);
 const server = JSON.parse(readFileSync("server.json", "utf8"));
+const listing = JSON.parse(readFileSync("plugin.json", "utf8")).extensions["com.openai"].interface;
 assert.equal(server.name, "ai.beliefstate/investor-research");
+assert.equal(server.title, listing.displayName);
+assert.equal(server.description, listing.shortDescription);
 assert(
   server.description.trim().length > 0 && server.description.length <= 100,
 );
@@ -105,9 +108,17 @@ const request = (name, method, path, description, body) => ({
 const collection = {
   info: {
     _postman_id: "b65fe31f-76a6-4b94-9eb3-b97a158a5d9b",
-    name: "BeliefState: investor research API",
-    description:
-      "Free discovery and typed tool contracts. No credentials or payment signer. Research purchases require separately authorized account or wallet access.",
+    name: server.title,
+    description: [
+      `![${server.title}](${server.icons[0].src})`,
+      server.description,
+      "Explore the free company directory, SEC filing links and research contracts. This collection contains no credentials or payment signer. Research purchases require separately authorized account or wallet access.",
+      "## BeliefState in your AI",
+      listing.longDescription,
+      listing.defaultPrompt.map((prompt) => `- “${prompt}”`).join("\n"),
+      "Not financial advice.",
+      listing.developerName,
+    ].join("\n\n"),
     schema:
       "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
   },

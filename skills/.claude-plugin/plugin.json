@@ -1,12 +1,42 @@
 {
   "name": "beliefstate",
-  "version": "1.0.8",
-  "description": "Use your BeliefState account to compare cited analyst research, dated investor theses, price targets and risks. Check earnings and SEC filings by ticker.",
+  "displayName": "BeliefState",
+  "version": "1.0.9",
+  "description": "Analyst research with sources",
   "author": {
-    "name": "BeliefState LLC"
+    "name": "BeliefState LLC",
+    "url": "https://beliefstate.ai"
   },
-  "homepage": "https://beliefstate.ai/connect",
+  "homepage": "https://beliefstate.ai",
+  "repository": "https://github.com/Antcolombo/beliefstate-agent-integrations",
+  "license": "MIT",
+  "keywords": [
+    "analyst research",
+    "price targets",
+    "investment thesis",
+    "stock research",
+    "investment research",
+    "equity research",
+    "ETF research",
+    "earnings",
+    "SEC filings",
+    "company fundamentals",
+    "macroeconomic research",
+    "portfolio exposure",
+    "investor theses",
+    "investment ideas",
+    "investment catalysts",
+    "thesis revisions",
+    "ETF holdings",
+    "management guidance",
+    "insider transactions",
+    "short interest"
+  ],
   "privacyPolicyUrl": "https://beliefstate.ai/privacy",
+  "termsOfServiceUrl": "https://beliefstate.ai/terms",
+  "icon": "./assets/icon.png",
+  "documentationUrl": "https://docs.beliefstate.ai/guides/mcp-server",
+  "supportUrl": "https://beliefstate.ai/contact",
   "skills": "./beliefstate-research",
   "userConfig": {
     "api_key": {
