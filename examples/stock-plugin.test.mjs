@@ -47,7 +47,7 @@ test("every snapshot guide offers one optional brief only with released coverage
   assert.match(offer, /Answer the question first.*successful free `get_company_snapshot` for one stock/);
   assert.ok(offer.includes("`research_coverage.direct_next_call.offer`"));
   assert.match(offer, /server’s offer once, verbatim.*exchange prefix/);
-  assert.ok(offer.includes("Want the latest cited analyst view on {ticker}, including the risks? This uses one research credit."));
+  assert.ok(offer.includes("Want me to check for a cited investor view on {ticker} and any risks they flagged? This uses one research credit."));
   assert.ok(offer.includes("`research_coverage.direct` to be `released`"));
   assert.match(offer, /no conflicting coverage flags.*available `get_brief`.*same ticker and exchange/);
   assert.ok(offer.includes("`cost.research_requests` equal to 1"));

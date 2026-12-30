@@ -51,7 +51,7 @@ and an available `get_brief` for the same ticker and exchange with
 Show the server’s offer once, verbatim, only if it matches this wording for
 the returned ticker (include the exchange prefix when supplied).
 
-“Want the latest cited analyst view on {ticker}, including the risks? This uses one research credit.”
+“Want me to check for a cited investor view on {ticker} and any risks they flagged? This uses one research credit.”
 
 Skip the offer if it is missing, during setup or connection tests, for
 batches, comparisons or free-only requests, after a decline or coverage miss,
