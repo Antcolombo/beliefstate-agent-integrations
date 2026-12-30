@@ -1,6 +1,6 @@
 {
   "name": "beliefstate",
-  "version": "1.0.8",
+  "version": "1.0.9",
   "description": "Analyst research with sources",
   "author": {
     "name": "BeliefState LLC",
@@ -37,7 +37,8 @@
       "type": "http",
       "url": "https://beliefstate.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}"
+        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}",
+        "X-BeliefState-Client": "GitHub Copilot CLI"
       }
     }
   }

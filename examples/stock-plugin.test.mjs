@@ -28,6 +28,55 @@ test("stock plugins and Gemini share one account research guide", () => {
   assert.equal(json("gemini-extension.json").mcpServers.beliefstate.httpUrl, endpoint);
 });
 
+test("every snapshot guide offers one optional brief only with released coverage and explicit approval", () => {
+  const guides = [
+    "skills/beliefstate-research/SKILL.md",
+    "GEMINI.md",
+    "plugins/beliefstate-research/skills/get-started/SKILL.md",
+    "plugins/beliefstate-research/skills/research-financial-markets/SKILL.md",
+  ];
+  const sections = guides.map((path) => {
+    const guide = read(path);
+    const sections = guide.split("## After a free snapshot\n");
+    assert.equal(sections.length, 2, path);
+    assert.doesNotMatch(guide, /Stop if that answers the question\./i, path);
+    return sections[1].split("\n## ")[0].replace(/\s+/g, " ").trim();
+  });
+  assert.equal(new Set(sections).size, 1, "all clients must apply the same consent rules");
+  const [offer] = sections;
+  assert.match(offer, /Answer the question first.*successful free `get_company_snapshot` for one stock/);
+  assert.ok(offer.includes("`research_coverage.direct_next_call.offer`"));
+  assert.match(offer, /server’s offer once, verbatim.*exchange prefix/);
+  assert.ok(offer.includes("Want the latest cited analyst view on {ticker}, including the risks? This uses one research credit."));
+  assert.ok(offer.includes("`research_coverage.direct` to be `released`"));
+  assert.match(offer, /no conflicting coverage flags.*available `get_brief`.*same ticker and exchange/);
+  assert.ok(offer.includes("`cost.research_requests` equal to 1"));
+  const skip = offer.match(/Skip the offer [^.]+/)?.[0];
+  for (const reason of [
+    "missing", "setup", "connection tests", "batches", "comparisons", "free-only",
+    "decline", "coverage miss", "already approved",
+  ]) assert.ok(skip?.includes(reason), reason);
+  assert.match(offer, /Never repeat the offer in this chat/);
+  assert.match(offer, /Wait for explicit approval.*Then call `get_brief` once with `research_coverage\.direct_next_call\.arguments` unchanged/);
+  assert.match(offer, /Stop even on an empty result or error. No retries or extra calls/);
+});
+
+test("standalone installs recover the account connection before requesting research", () => {
+  const guide = read("skills/beliefstate-research/SKILL.md");
+  const recovery = guide.split("## Choose the right source")[0].replace(/\s+/g, " ");
+  assert.ok(recovery.includes(endpoint));
+  assert.match(recovery, /Never ask for keys in chat/);
+  assert.match(recovery, /Verify access with free `get_account_status`.*If access still fails.*stop/);
+});
+
+test("download links follow the packaged Gemini and portable versions", () => {
+  const readme = read("README.md");
+  const gemini = json("gemini-extension.json").version;
+  const portable = json("plugin.json").version;
+  assert.ok(readme.includes(`/releases/tag/${gemini})`));
+  assert.ok(readme.includes(`/releases/download/agent-plugin-v${portable}/beliefstate-agent-plugin-${portable}.zip)`));
+});
+
 test("the research guide distinguishes account-only inputs and uses listed tools", () => {
   const { account_tools, wallet_tools } = json("catalog.json");
   for (const path of ["README.md", "skills/beliefstate-research/SKILL.md"]) {
@@ -160,17 +209,32 @@ test("direct installs retain their separate account credential sources", () => {
   const copilot = json("skills/.plugin/plugin.json");
   assert.equal(claude.userConfig.api_key.sensitive, true);
   assert.equal(claude.userConfig.api_key.required, true);
-  for (const [plugin, authorization] of [
-    [claude, "Bearer ${user_config.api_key}"],
-    [copilot, "Bearer ${BELIEFSTATE_API_KEY}"],
-  ]) {
-    assert.deepEqual(plugin.mcpServers, {
-      beliefstate: { type: "http", url: endpoint, headers: { Authorization: authorization } },
-    });
-  }
+  const authorization = "Bearer ${BELIEFSTATE_API_KEY}";
+  const client = "X-BeliefState-Client";
+  assert.deepEqual(claude.mcpServers, {
+    beliefstate: {
+      type: "http", url: endpoint, headers: { Authorization: "Bearer ${user_config.api_key}" },
+    },
+  });
+  assert.deepEqual(copilot.mcpServers, {
+    beliefstate: {
+      type: "http", url: endpoint,
+      headers: { Authorization: authorization, [client]: "GitHub Copilot CLI" },
+    },
+  });
+  const example = read("README.md").split("## VS Code / GitHub Copilot\n")[1].split("```json\n")[1].split("```")[0];
+  assert.deepEqual(JSON.parse(example).mcpServers, {
+    beliefstate: {
+      type: "http", url: endpoint,
+      headers: { Authorization: authorization, [client]: "GitHub Copilot" },
+    },
+  });
   const { beliefstate } = json("mcp_config.json").mcpServers;
   assert.equal(beliefstate.serverUrl, endpoint);
-  assert.equal(beliefstate.headers.Authorization, "Bearer ${BELIEFSTATE_API_KEY}");
+  assert.deepEqual(beliefstate.headers, { Authorization: authorization, [client]: "Antigravity" });
+  assert.deepEqual(json("gemini-extension.json").mcpServers, {
+    beliefstate: { httpUrl: endpoint, headers: { [client]: "Gemini CLI" } },
+  });
 });
 
 test("the portable plugin imports one account connector without fixed headers", () => {
@@ -190,7 +254,7 @@ test("the Cursor marketplace resolves the skill and a user-configured account co
   const { beliefstate } = json(`${entry.source}/${plugin.mcpServers}`).mcpServers;
   assert.deepEqual(json(".mcp.json").mcpServers, { beliefstate });
   assert.equal(beliefstate.url, endpoint);
-  assert.equal(beliefstate.headers.Authorization, "Bearer ${BELIEFSTATE_API_KEY}");
+  assert.deepEqual(beliefstate.headers, { Authorization: "Bearer ${BELIEFSTATE_API_KEY}" });
   assert.deepEqual(plugin.variables.required, ["BELIEFSTATE_API_KEY"]);
   assert.equal(plugin.variables.properties.BELIEFSTATE_API_KEY.default, undefined);
 });

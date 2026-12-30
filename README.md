@@ -148,7 +148,7 @@ Google moved individual Gemini CLI users to Antigravity. Its announcement lists 
 
 ### Gemini CLI
 
-If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. The [1.2.6 release](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.6) includes the research guide and connector settings. Account authentication and a completed stock call still need verification in your tenant.
+If your organization has an eligible Gemini CLI license, run `gemini extensions install https://github.com/Antcolombo/beliefstate-agent-integrations`. Run `gemini extensions list` and check for the enabled extension, the `beliefstate` server and the `beliefstate-research` skill. The [1.2.7 release](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/tag/1.2.7) includes the research guide and connector settings. Account authentication and a completed stock call still need verification in your tenant.
 
 ### Muse by Meta
 
@@ -162,7 +162,7 @@ Connect the free SEC filings tool to your personal Muse account. This setup work
 
 In **Plugins → Add custom → Import plugin from GitHub**, paste [this repository](https://github.com/Antcolombo/beliefstate-agent-integrations). Check that the import lists the `beliefstate-research` skill and the `beliefstate` connector. Connect the server with your BeliefState account. If your workspace requires a separate connector, add `https://beliefstate.ai/mcp` under **Add custom → Add MCP connector → Remote**, choose **API Key** under **Advanced**, and enter your BeliefState key there. Ask about a stock and check for a completed `get_company_snapshot` call. [Perplexity’s plugin import guide](https://www.perplexity.ai/help-center/en/articles/2026100802-create-or-upload-a-custom-plugin)
 
-To upload a file instead, download the [stock research plugin ZIP](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/download/agent-plugin-v1.0.5/beliefstate-agent-plugin-1.0.5.zip) and choose **Add custom → Upload plugin or skill**. It contains one skill and one connector. You still need to connect your account.
+To upload a file instead, download the [stock research plugin ZIP](https://github.com/Antcolombo/beliefstate-agent-integrations/releases/download/agent-plugin-v1.0.6/beliefstate-agent-plugin-1.0.6.zip) and choose **Add custom → Upload plugin or skill**. It contains one skill and one connector. You still need to connect your account.
 
 ### Cursor and Grok Build
 
@@ -187,7 +187,8 @@ Use a current VS Code installation with AI features enabled and a Copilot agent 
       "type": "http",
       "url": "https://beliefstate.ai/mcp",
       "headers": {
-        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}"
+        "Authorization": "Bearer ${BELIEFSTATE_API_KEY}",
+        "X-BeliefState-Client": "GitHub Copilot"
       }
     }
   }

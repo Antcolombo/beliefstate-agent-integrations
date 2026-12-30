@@ -1,10 +1,13 @@
 {
   "name": "beliefstate-agent-integrations",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "description": "Analyst research with sources",
   "mcpServers": {
     "beliefstate": {
-      "httpUrl": "https://beliefstate.ai/mcp"
+      "httpUrl": "https://beliefstate.ai/mcp",
+      "headers": {
+        "X-BeliefState-Client": "Gemini CLI"
+      }
     }
   },
   "contextFileName": "GEMINI.md"
